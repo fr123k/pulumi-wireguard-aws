@@ -429,7 +429,7 @@ github.com/pulumi/pulumi-cloud-sdk/go/apitype/jsonvalue
 ## explicit; go 1.26.6
 github.com/pulumi/pulumi-hcloud/sdk/go/hcloud
 github.com/pulumi/pulumi-hcloud/sdk/go/hcloud/internal
-# github.com/pulumi/pulumi/sdk/v3 v3.277.0
+# github.com/pulumi/pulumi/sdk/v3 v3.278.0
 ## explicit; go 1.26.6
 github.com/pulumi/pulumi/sdk/v3/go/common/apitype
 github.com/pulumi/pulumi/sdk/v3/go/common/constant
