@@ -51,13 +51,13 @@ variable "temporal_server_version" {
 
 variable "temporal_ui_version" {
   type        = string
-  default     = "2.58.1"
+  default     = "2.59.0"
   description = "Temporal UI Server version"
 }
 
 variable "temporal_worker_version" {
   type        = string
-  default     = "0.10.7"
+  default     = "0.10.8"
   description = "Temporal Worker version"
 }
 
@@ -75,7 +75,7 @@ variable "oauth2_storage_version" {
 
 variable "dunebot_version" {
   type        = string
-  default     = "0.3.19"
+  default     = "0.3.20"
   description = "DuneBot version"
 }
 
