@@ -271,7 +271,7 @@ github.com/go-git/go-git/v6/x/plugin
 github.com/go-git/go-git/v6/x/plugin/config
 github.com/go-git/go-git/v6/x/plugin/zlib
 github.com/go-git/go-git/v6/x/storage
-# github.com/go-jose/go-jose/v4 v4.1.6
+# github.com/go-jose/go-jose/v4 v4.1.8
 ## explicit; go 1.24.0
 github.com/go-jose/go-jose/v4
 github.com/go-jose/go-jose/v4/cipher
@@ -421,15 +421,15 @@ github.com/pulumi/pulumi-aws/sdk/v7/go/aws/ec2
 github.com/pulumi/pulumi-aws/sdk/v7/go/aws/iam
 github.com/pulumi/pulumi-aws/sdk/v7/go/aws/internal
 github.com/pulumi/pulumi-aws/sdk/v7/go/aws/route53
-# github.com/pulumi/pulumi-cloud-sdk/go v1.20261104.0
+# github.com/pulumi/pulumi-cloud-sdk/go v1.20261125.0
 ## explicit; go 1.26.6
 github.com/pulumi/pulumi-cloud-sdk/go/apitype
 github.com/pulumi/pulumi-cloud-sdk/go/apitype/jsonvalue
-# github.com/pulumi/pulumi-hcloud/sdk v1.43.4
+# github.com/pulumi/pulumi-hcloud/sdk v1.44.0
 ## explicit; go 1.26.6
 github.com/pulumi/pulumi-hcloud/sdk/go/hcloud
 github.com/pulumi/pulumi-hcloud/sdk/go/hcloud/internal
-# github.com/pulumi/pulumi/sdk/v3 v3.278.0
+# github.com/pulumi/pulumi/sdk/v3 v3.279.0
 ## explicit; go 1.26.6
 github.com/pulumi/pulumi/sdk/v3/go/common/apitype
 github.com/pulumi/pulumi/sdk/v3/go/common/constant
@@ -696,6 +696,9 @@ golang.org/x/crypto/ssh/knownhosts
 ## explicit; go 1.25.0
 # golang.org/x/mod v0.42.0
 ## explicit; go 1.26.0
+golang.org/x/mod/internal/lazyregexp
+golang.org/x/mod/modfile
+golang.org/x/mod/module
 golang.org/x/mod/semver
 # golang.org/x/net v0.62.0
 ## explicit; go 1.26.0
