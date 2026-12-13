@@ -39,19 +39,19 @@ variable "snapshot_name" {
 // Component Version Pins
 variable "temporal_cli_version" {
   type        = string
-  default     = "1.10.1"
+  default     = "1.10.4"
   description = "Temporal CLI version"
 }
 
 variable "temporal_server_version" {
   type        = string
-  default     = "1.32.2"
+  default     = "1.33.0-168.3"
   description = "Temporal Server version"
 }
 
 variable "temporal_ui_version" {
   type        = string
-  default     = "2.59.0"
+  default     = "2.60.1"
   description = "Temporal UI Server version"
 }
 
