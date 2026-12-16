@@ -8,6 +8,9 @@ package apitype
 type AppPolicy struct {
 	// Unique URL-safe name for the policy.  This is unique to a specific version of a Policy Pack.
 	Name string `json:"name" yaml:"name"`
+	// Identifies the same check across a publisher's Policy Packs.
+	// Constraints: minLength 1, maxLength 128, pattern ^[a-zA-Z0-9-_.]*$
+	ID string `json:"id,omitempty" yaml:"id,omitempty"`
 	// The display name
 	DisplayName string `json:"displayName" yaml:"displayName"`
 	// Description is used to provide more context about the purpose of the policy.
