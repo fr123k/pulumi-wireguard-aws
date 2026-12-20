@@ -16,7 +16,8 @@ type VCSIntegrationSummary struct {
 	VcsProvider VCSProvider `json:"vcsProvider" yaml:"vcsProvider"`
 	// Whether the current user has an OAuth token for this integration's provider.
 	HasIndividualAccess bool `json:"hasIndividualAccess" yaml:"hasIndividualAccess"`
-	// The hostname for self-hosted providers such as GitHub Enterprise. Empty for cloud-hosted providers.
+	// The hostname for self-hosted providers such as GitHub Enterprise, and the host of a registered GitLab instance. Empty for cloud-hosted
+	// providers and the built-in GitLab instance.
 	Host string `json:"host,omitempty" yaml:"host,omitempty"`
 	// The base URL for custom VCS integrations (e.g., "https://github.com/myorg" or "git@git.sr.ht:~user"). Used by the console to construct
 	// repository URLs. Empty for native providers.

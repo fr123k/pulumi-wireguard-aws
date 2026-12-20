@@ -22,6 +22,9 @@ const (
 	// The node evaluates a deployment decision.
 	DeliveryRuleNodeKindDecision DeliveryRuleNodeKind = "decision"
 
+	// The node polls an HTTP endpoint.
+	DeliveryRuleNodeKindHttp DeliveryRuleNodeKind = "http"
+
 	// The node needs a person to continue it.
 	DeliveryRuleNodeKindManual DeliveryRuleNodeKind = "manual"
 )
@@ -32,6 +35,7 @@ func (v DeliveryRuleNodeKind) AllValues() []DeliveryRuleNodeKind {
 		DeliveryRuleNodeKindAny,
 		DeliveryRuleNodeKindApproval,
 		DeliveryRuleNodeKindDecision,
+		DeliveryRuleNodeKindHttp,
 		DeliveryRuleNodeKindManual,
 	}
 }
@@ -45,6 +49,8 @@ func (v DeliveryRuleNodeKind) IsValid() bool {
 	case DeliveryRuleNodeKindApproval:
 		return true
 	case DeliveryRuleNodeKindDecision:
+		return true
+	case DeliveryRuleNodeKindHttp:
 		return true
 	case DeliveryRuleNodeKindManual:
 		return true
@@ -63,6 +69,8 @@ func (v DeliveryRuleNodeKind) openapiName() string {
 		return "Approval"
 	case DeliveryRuleNodeKindDecision:
 		return "Decision"
+	case DeliveryRuleNodeKindHttp:
+		return "Http"
 	case DeliveryRuleNodeKindManual:
 		return "Manual"
 	}

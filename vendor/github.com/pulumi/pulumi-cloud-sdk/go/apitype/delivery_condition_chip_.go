@@ -10,7 +10,7 @@ type DeliveryConditionChip struct {
 	ID string `json:"id" yaml:"id"`
 	// The name of the condition.
 	Name string `json:"name" yaml:"name"`
-	// The kind of the condition: `approval`, `decision`, or `manual`.
+	// The kind of the condition: `approval`, `decision`, `http`, or `manual`.
 	Kind DeliveryGateConditionKind `json:"kind" yaml:"kind"`
 	// The state of the condition.
 	State DeliveryGateConditionState `json:"state" yaml:"state"`

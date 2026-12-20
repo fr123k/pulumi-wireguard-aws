@@ -36,4 +36,8 @@ type GitLabIntegrationDetails struct {
 	DisableNeoSummaries bool `json:"disableNeoSummaries" yaml:"disableNeoSummaries"`
 	// Whether detailed property-level diffs are disabled for PR comments.
 	DisableDetailedDiff bool `json:"disableDetailedDiff" yaml:"disableDetailedDiff"`
+	// The identifier of the GitLab instance the integration is on.
+	InstanceID string `json:"instanceId" yaml:"instanceId"`
+	// The web URL of the GitLab instance the integration is on.
+	InstanceUrl string `json:"instanceUrl" yaml:"instanceUrl"`
 }
