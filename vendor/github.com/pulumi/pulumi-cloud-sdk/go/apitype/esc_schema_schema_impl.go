@@ -352,6 +352,9 @@ func union(oneOf []*EscSchemaSchema) *EscSchemaSchema {
 		return oneOf[0]
 	default:
 		// Otherwise, return a OneOf.
-		return &EscSchemaSchema{OneOf: oneOf, rotateOnly: rotateOnly}
+		return &EscSchemaSchema{
+			OneOf:      oneOf,
+			rotateOnly: rotateOnly,
+		}
 	}
 }

@@ -13,13 +13,7 @@ type dockerImageRequestJSON DockerImageRequest
 func (d *DockerImageRequest) UnmarshalJSON(bytes []byte) error {
 	var raw map[string]json.RawMessage
 	if err := json.Unmarshal(bytes, &raw); err == nil {
-		err := rejectUnknownDockerImageKeys(
-			"DockerImageRequest",
-			raw,
-			"reference",
-			"isDefault",
-			"credentials",
-		)
+		err := rejectUnknownDockerImageKeys("DockerImageRequest", raw, "reference", "isDefault", "credentials")
 		if err != nil {
 			return err
 		}

@@ -39,19 +39,19 @@ variable "snapshot_name" {
 // Component Version Pins
 variable "temporal_cli_version" {
   type        = string
-  default     = "1.10.4"
+  default     = "1.11.0"
   description = "Temporal CLI version"
 }
 
 variable "temporal_server_version" {
   type        = string
-  default     = "1.33.0-168.3"
+  default     = "1.33.0"
   description = "Temporal Server version"
 }
 
 variable "temporal_ui_version" {
   type        = string
-  default     = "2.60.1"
+  default     = "2.61.0"
   description = "Temporal UI Server version"
 }
 
@@ -63,13 +63,13 @@ variable "temporal_worker_version" {
 
 variable "secret_operator_version" {
   type        = string
-  default     = "0.6.2"
+  default     = "0.6.3"
   description = "Secret Operator version"
 }
 
 variable "oauth2_storage_version" {
   type        = string
-  default     = "0.2.3"
+  default     = "0.2.4"
   description = "OAuth2 Storage version"
 }
 

@@ -55,7 +55,10 @@ func (v SecretValue) IsEmpty() bool {
 func (v SecretValue) MarshalJSON() ([]byte, error) {
 	switch {
 	case len(v.Ciphertext) != 0 && v.Secret:
-		return json.Marshal(secretWorkflowValue{Secret: v.Value, Ciphertext: v.Ciphertext})
+		return json.Marshal(secretWorkflowValue{
+			Secret:     v.Value,
+			Ciphertext: v.Ciphertext,
+		})
 	case len(v.Ciphertext) != 0:
 		return json.Marshal(secretWorkflowValue{Ciphertext: v.Ciphertext})
 	case v.Secret:
@@ -97,8 +100,10 @@ func (k *secretValueKeys) add(name string, isNull bool, foldCase bool) error {
 	case match("plaintext"):
 		field = &k.plaintext
 	default:
-		return fmt.Errorf("invalid SecretValue: unknown key %q (expected one of "+
-			"'isSecret', 'value', 'secret', 'ciphertext', 'plaintext')", name)
+		return fmt.Errorf(
+			"invalid SecretValue: unknown key %q (expected one of 'isSecret', 'value', 'secret', 'ciphertext', 'plaintext')",
+			name,
+		)
 	}
 	if !isNull {
 		*field = true
