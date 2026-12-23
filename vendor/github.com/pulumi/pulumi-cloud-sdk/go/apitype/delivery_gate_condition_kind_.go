@@ -16,6 +16,9 @@ const (
 	// The condition evaluates a deployment decision.
 	DeliveryGateConditionKindDecision DeliveryGateConditionKind = "decision"
 
+	// The condition polls an HTTP endpoint.
+	DeliveryGateConditionKindHttp DeliveryGateConditionKind = "http"
+
 	// The condition needs a person to continue it.
 	DeliveryGateConditionKindManual DeliveryGateConditionKind = "manual"
 )
@@ -24,6 +27,7 @@ func (v DeliveryGateConditionKind) AllValues() []DeliveryGateConditionKind {
 	return []DeliveryGateConditionKind{
 		DeliveryGateConditionKindApproval,
 		DeliveryGateConditionKindDecision,
+		DeliveryGateConditionKindHttp,
 		DeliveryGateConditionKindManual,
 	}
 }
@@ -33,6 +37,8 @@ func (v DeliveryGateConditionKind) IsValid() bool {
 	case DeliveryGateConditionKindApproval:
 		return true
 	case DeliveryGateConditionKindDecision:
+		return true
+	case DeliveryGateConditionKindHttp:
 		return true
 	case DeliveryGateConditionKindManual:
 		return true
@@ -47,6 +53,8 @@ func (v DeliveryGateConditionKind) openapiName() string {
 		return "Approval"
 	case DeliveryGateConditionKindDecision:
 		return "Decision"
+	case DeliveryGateConditionKindHttp:
+		return "Http"
 	case DeliveryGateConditionKindManual:
 		return "Manual"
 	}

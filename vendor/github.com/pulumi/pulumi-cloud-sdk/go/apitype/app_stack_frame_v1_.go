@@ -8,4 +8,10 @@ package apitype
 type AppStackFrameV1 struct {
 	// SourcePosition contains the source position associated with the stack frame.
 	SourcePosition string `json:"sourcePosition,omitempty" yaml:"sourcePosition,omitempty"`
+	// Module identifies a language-level module, such as a Python or Go module or a Node.js package.
+	Module string `json:"module,omitempty" yaml:"module,omitempty"`
+	// Origin identifies a frame from Pulumi or the language runtime. An empty value means it is unclassified.
+	Origin string `json:"origin,omitempty" yaml:"origin,omitempty"`
+	// Boundary marks the start of a separately captured stack within the combined trace.
+	Boundary *AppStackTraceBoundaryV1 `json:"boundary,omitempty" yaml:"boundary,omitempty"`
 }

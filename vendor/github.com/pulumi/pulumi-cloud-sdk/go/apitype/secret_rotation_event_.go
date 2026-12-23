@@ -20,8 +20,15 @@ type SecretRotationEvent struct {
 	PreRotationRevision int `json:"preRotationRevision" yaml:"preRotationRevision"`
 	// The environment revision after the rotation, if completed.
 	PostRotationRevision *int `json:"postRotationRevision,omitzero" yaml:"postRotationRevision,omitempty"`
-	// The ID of the user who initiated the rotation.
+	// The ID of the user the rotation ran as: the service principal the environment's settings select, or, for a rotation that ran as before,
+	// whoever triggered it (the organization's robot for a scheduled rotation).
 	UserID string `json:"userID" yaml:"userID"`
+	// The user or team the rotation ran as. Absent when it ran as the organization's robot, which a deleted user's rotations are reassigned
+	// to.
+	RanAs *AssignmentPrincipal `json:"ranAs,omitempty" yaml:"ranAs,omitempty"`
+	// Who triggered a rotation that ran as a service principal. Absent for scheduled rotations, and for rotations that ran as whoever
+	// triggered them.
+	TriggeredBy *SecretRotationTrigger `json:"triggeredBy,omitempty" yaml:"triggeredBy,omitempty"`
 	// The timestamp when the rotation completed.
 	CompletedAt *time.Time `json:"completed,omitempty" yaml:"completed,omitempty"`
 	// The current status of the rotation event.

@@ -21,4 +21,6 @@ type AppDiagnosticEvent struct {
 	StreamID int `json:"streamID,omitzero" yaml:"streamID,omitempty"`
 	// Whether ephemeral is enabled
 	Ephemeral bool `json:"ephemeral,omitzero" yaml:"ephemeral,omitempty"`
+	// SourceContext describes the program call associated with the diagnostic.
+	SourceContext *AppDiagnosticSourceContext `json:"sourceContext,omitempty" yaml:"sourceContext,omitempty"`
 }

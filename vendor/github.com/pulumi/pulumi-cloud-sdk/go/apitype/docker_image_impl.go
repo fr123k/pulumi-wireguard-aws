@@ -56,8 +56,7 @@ func (d *DockerImage) UnmarshalJSON(bytes []byte) error {
 func rejectUnknownDockerImageKeys(typeName string, raw map[string]json.RawMessage, known ...string) error {
 	for name := range raw {
 		if !slices.ContainsFunc(known, func(key string) bool { return strings.EqualFold(name, key) }) {
-			return fmt.Errorf("invalid %s: unknown key %q (expected one of '%s')",
-				typeName, name, strings.Join(known, "', '"))
+			return fmt.Errorf("invalid %s: unknown key %q (expected one of '%s')", typeName, name, strings.Join(known, "', '"))
 		}
 	}
 	return nil
