@@ -8,4 +8,6 @@ package apitype
 type AppSnapshotMetadataV1 struct {
 	// Metadata associated with any integrity error affecting the snapshot.
 	IntegrityErrorMetadata *AppSnapshotIntegrityErrorMetadataV1 `json:"integrity_error,omitempty" yaml:"integrity_error,omitempty"`
+	// Metadata about the command that last edited the snapshot outside of a deployment, if any.
+	ManualEditMetadata *AppSnapshotManualEditMetadataV1 `json:"manual_edit,omitempty" yaml:"manual_edit,omitempty"`
 }

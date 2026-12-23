@@ -16,6 +16,9 @@ const (
 	// A decision evaluation.
 	DeliveryWaitKindDecision DeliveryWaitKind = "decision"
 
+	// An HTTP endpoint to report success.
+	DeliveryWaitKindHttp DeliveryWaitKind = "http"
+
 	// A person to continue it.
 	DeliveryWaitKindManual DeliveryWaitKind = "manual"
 
@@ -48,6 +51,7 @@ func (v DeliveryWaitKind) AllValues() []DeliveryWaitKind {
 	return []DeliveryWaitKind{
 		DeliveryWaitKindApproval,
 		DeliveryWaitKindDecision,
+		DeliveryWaitKindHttp,
 		DeliveryWaitKindManual,
 		DeliveryWaitKindQueue,
 		DeliveryWaitKindStage,
@@ -65,6 +69,8 @@ func (v DeliveryWaitKind) IsValid() bool {
 	case DeliveryWaitKindApproval:
 		return true
 	case DeliveryWaitKindDecision:
+		return true
+	case DeliveryWaitKindHttp:
 		return true
 	case DeliveryWaitKindManual:
 		return true
@@ -95,6 +101,8 @@ func (v DeliveryWaitKind) openapiName() string {
 		return "Approval"
 	case DeliveryWaitKindDecision:
 		return "Decision"
+	case DeliveryWaitKindHttp:
+		return "Http"
 	case DeliveryWaitKindManual:
 		return "Manual"
 	case DeliveryWaitKindQueue:

@@ -8,4 +8,7 @@ package apitype
 type PatchEnvironmentSettingsRequest struct {
 	// DeletionProtected indicates whether deletion protection should be enabled for this environment. Null means no change.
 	DeletionProtected *bool `json:"deletionProtected,omitzero" yaml:"deletionProtected,omitempty"`
+	// Changes to the settings of the environment's secret rotations. Null means no change. Only organizations whose scheduled rotations can
+	// run as a service principal accept it.
+	SecretRotation *PatchEnvironmentSecretRotationSettingsRequest `json:"secretRotation,omitempty" yaml:"secretRotation,omitempty"`
 }

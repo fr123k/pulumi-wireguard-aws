@@ -10,4 +10,6 @@ type GitLabSetupRequest struct {
 	GitLabGroupID int32 `json:"gitLabGroupId" yaml:"gitLabGroupId"`
 	// Whether to use the current user's GitLab OAuth token instead of a group access token for authentication.
 	UseUserGitLabAuth bool `json:"useUserGitLabAuth,omitzero" yaml:"useUserGitLabAuth,omitempty"`
+	// The identifier of the GitLab instance the group is on. Defaults to the GitLab instance provided by the Pulumi installation.
+	InstanceID string `json:"instanceId,omitempty" yaml:"instanceId,omitempty"`
 }

@@ -25,6 +25,9 @@ const (
 	// An Entire repository.
 	DeliverySourceKindEntire DeliverySourceKind = "entire"
 
+	// A Cursor Origin repository.
+	DeliverySourceKindOrigin DeliverySourceKind = "origin"
+
 	// A custom source.
 	DeliverySourceKindCustom DeliverySourceKind = "custom"
 
@@ -39,6 +42,7 @@ func (v DeliverySourceKind) AllValues() []DeliverySourceKind {
 		DeliverySourceKindBitbucket,
 		DeliverySourceKindAzureDevOps,
 		DeliverySourceKindEntire,
+		DeliverySourceKindOrigin,
 		DeliverySourceKindCustom,
 		DeliverySourceKindPipeline,
 	}
@@ -55,6 +59,8 @@ func (v DeliverySourceKind) IsValid() bool {
 	case DeliverySourceKindAzureDevOps:
 		return true
 	case DeliverySourceKindEntire:
+		return true
+	case DeliverySourceKindOrigin:
 		return true
 	case DeliverySourceKindCustom:
 		return true
@@ -77,6 +83,8 @@ func (v DeliverySourceKind) openapiName() string {
 		return "AzureDevOps"
 	case DeliverySourceKindEntire:
 		return "Entire"
+	case DeliverySourceKindOrigin:
+		return "Origin"
 	case DeliverySourceKindCustom:
 		return "Custom"
 	case DeliverySourceKindPipeline:

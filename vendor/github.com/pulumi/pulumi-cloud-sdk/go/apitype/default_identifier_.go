@@ -26,6 +26,9 @@ const (
 	DefaultIdentifierInsightsAccountRead  DefaultIdentifier = "insights-account-read"
 	DefaultIdentifierInsightsAccountWrite DefaultIdentifier = "insights-account-write"
 	DefaultIdentifierInsightsAccountAdmin DefaultIdentifier = "insights-account-admin"
+	DefaultIdentifierOrgSettingsBilling   DefaultIdentifier = "org-settings-billing"
+	DefaultIdentifierOrgSettingsStandard  DefaultIdentifier = "org-settings-standard"
+	DefaultIdentifierOrgSettingsReadOnly  DefaultIdentifier = "org-settings-read-only"
 )
 
 func (v DefaultIdentifier) AllValues() []DefaultIdentifier {
@@ -46,6 +49,9 @@ func (v DefaultIdentifier) AllValues() []DefaultIdentifier {
 		DefaultIdentifierInsightsAccountRead,
 		DefaultIdentifierInsightsAccountWrite,
 		DefaultIdentifierInsightsAccountAdmin,
+		DefaultIdentifierOrgSettingsBilling,
+		DefaultIdentifierOrgSettingsStandard,
+		DefaultIdentifierOrgSettingsReadOnly,
 	}
 }
 
@@ -82,6 +88,12 @@ func (v DefaultIdentifier) IsValid() bool {
 	case DefaultIdentifierInsightsAccountWrite:
 		return true
 	case DefaultIdentifierInsightsAccountAdmin:
+		return true
+	case DefaultIdentifierOrgSettingsBilling:
+		return true
+	case DefaultIdentifierOrgSettingsStandard:
+		return true
+	case DefaultIdentifierOrgSettingsReadOnly:
 		return true
 	}
 
@@ -122,6 +134,12 @@ func (v DefaultIdentifier) openapiName() string {
 		return "InsightsAccountWrite"
 	case DefaultIdentifierInsightsAccountAdmin:
 		return "InsightsAccountAdmin"
+	case DefaultIdentifierOrgSettingsBilling:
+		return "OrgSettingsBilling"
+	case DefaultIdentifierOrgSettingsStandard:
+		return "OrgSettingsStandard"
+	case DefaultIdentifierOrgSettingsReadOnly:
+		return "OrgSettingsReadOnly"
 	}
 
 	return ""

@@ -8,4 +8,7 @@ package apitype
 type EnvironmentSettings struct {
 	// Whether the environment is protected from deletion.
 	DeletionProtected bool `json:"deletionProtected" yaml:"deletionProtected"`
+	// The settings of the environment's secret rotations. Present only for organizations whose scheduled rotations can run as a service
+	// principal.
+	SecretRotation *EnvironmentSecretRotationSettings `json:"secretRotation,omitempty" yaml:"secretRotation,omitempty"`
 }
