@@ -19,6 +19,9 @@ const (
 	// The condition polls an HTTP endpoint.
 	DeliveryGateConditionKindHttp DeliveryGateConditionKind = "http"
 
+	// The condition waits for a cron schedule to tick.
+	DeliveryGateConditionKindSchedule DeliveryGateConditionKind = "schedule"
+
 	// The condition needs a person to continue it.
 	DeliveryGateConditionKindManual DeliveryGateConditionKind = "manual"
 )
@@ -28,6 +31,7 @@ func (v DeliveryGateConditionKind) AllValues() []DeliveryGateConditionKind {
 		DeliveryGateConditionKindApproval,
 		DeliveryGateConditionKindDecision,
 		DeliveryGateConditionKindHttp,
+		DeliveryGateConditionKindSchedule,
 		DeliveryGateConditionKindManual,
 	}
 }
@@ -39,6 +43,8 @@ func (v DeliveryGateConditionKind) IsValid() bool {
 	case DeliveryGateConditionKindDecision:
 		return true
 	case DeliveryGateConditionKindHttp:
+		return true
+	case DeliveryGateConditionKindSchedule:
 		return true
 	case DeliveryGateConditionKindManual:
 		return true
@@ -55,6 +61,8 @@ func (v DeliveryGateConditionKind) openapiName() string {
 		return "Decision"
 	case DeliveryGateConditionKindHttp:
 		return "Http"
+	case DeliveryGateConditionKindSchedule:
+		return "Schedule"
 	case DeliveryGateConditionKindManual:
 		return "Manual"
 	}

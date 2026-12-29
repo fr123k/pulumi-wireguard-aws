@@ -16,6 +16,9 @@ const (
 	// A group of stacks.
 	DeliveryMemberTypeStacks DeliveryMemberType = "stacks"
 
+	// A Terraform workspace.
+	DeliveryMemberTypeTerraformWorkspace DeliveryMemberType = "terraform_workspace"
+
 	// An artifact.
 	DeliveryMemberTypeArtifact DeliveryMemberType = "artifact"
 
@@ -27,6 +30,7 @@ func (v DeliveryMemberType) AllValues() []DeliveryMemberType {
 	return []DeliveryMemberType{
 		DeliveryMemberTypeJob,
 		DeliveryMemberTypeStacks,
+		DeliveryMemberTypeTerraformWorkspace,
 		DeliveryMemberTypeArtifact,
 		DeliveryMemberTypeAgent,
 	}
@@ -37,6 +41,8 @@ func (v DeliveryMemberType) IsValid() bool {
 	case DeliveryMemberTypeJob:
 		return true
 	case DeliveryMemberTypeStacks:
+		return true
+	case DeliveryMemberTypeTerraformWorkspace:
 		return true
 	case DeliveryMemberTypeArtifact:
 		return true
@@ -53,6 +59,8 @@ func (v DeliveryMemberType) openapiName() string {
 		return "Job"
 	case DeliveryMemberTypeStacks:
 		return "Stacks"
+	case DeliveryMemberTypeTerraformWorkspace:
+		return "TerraformWorkspace"
 	case DeliveryMemberTypeArtifact:
 		return "Artifact"
 	case DeliveryMemberTypeAgent:

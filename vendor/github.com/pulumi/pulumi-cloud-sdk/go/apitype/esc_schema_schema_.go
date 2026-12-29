@@ -8,6 +8,8 @@ import (
 	"encoding/json"
 	"math/big"
 	"regexp"
+	"sync"
+	"sync/atomic"
 )
 
 // EscSchemaSchema represents a JSON Schema used to describe the shape of environment values.
@@ -98,4 +100,6 @@ type EscSchemaSchema struct {
 	minProperties    *uint
 	rotateOnly       bool
 	compiled         bool
+	complete         atomic.Bool
+	mu               sync.Mutex
 }

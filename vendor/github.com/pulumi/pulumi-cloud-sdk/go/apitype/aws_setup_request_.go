@@ -16,10 +16,10 @@ type AWSSetupRequest struct {
 	PolicyArn string `json:"policyArn" yaml:"policyArn"`
 	// Name of IAM Role for OIDC
 	OidcRoleName string `json:"oidcRoleName" yaml:"oidcRoleName"`
-	// ESC project name of the environment that will assume the role. When set together with environmentName, the role's trust policy only
-	// accepts tokens issued for that environment.
+	// ESC project name of the environment that will assume the role. Setup needs both projectName and environmentName. The role's trust policy
+	// only accepts tokens issued for that environment.
 	ProjectName string `json:"projectName,omitempty" yaml:"projectName,omitempty"`
-	// ESC environment name of the environment that will assume the role. When set together with projectName, the role's trust policy only
-	// accepts tokens issued for that environment.
+	// ESC environment name of the environment that will assume the role. Setup needs both projectName and environmentName. The role's trust
+	// policy only accepts tokens issued for that environment.
 	EnvironmentName string `json:"environmentName,omitempty" yaml:"environmentName,omitempty"`
 }

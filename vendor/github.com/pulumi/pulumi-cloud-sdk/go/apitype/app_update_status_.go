@@ -27,6 +27,9 @@ const (
 
 	// UpdateStatusCancelled indicates that an update completed due to cancellation.
 	AppUpdateStatusCancelled AppUpdateStatus = "cancelled"
+
+	// The update ended with only awaiting resources.
+	AppUpdateStatusAwaiting AppUpdateStatus = "awaiting"
 )
 
 func (v AppUpdateStatus) AllValues() []AppUpdateStatus {
@@ -37,6 +40,7 @@ func (v AppUpdateStatus) AllValues() []AppUpdateStatus {
 		AppUpdateStatusFailed,
 		AppUpdateStatusSucceeded,
 		AppUpdateStatusCancelled,
+		AppUpdateStatusAwaiting,
 	}
 }
 
@@ -53,6 +57,8 @@ func (v AppUpdateStatus) IsValid() bool {
 	case AppUpdateStatusSucceeded:
 		return true
 	case AppUpdateStatusCancelled:
+		return true
+	case AppUpdateStatusAwaiting:
 		return true
 	}
 
@@ -73,6 +79,8 @@ func (v AppUpdateStatus) openapiName() string {
 		return "Succeeded"
 	case AppUpdateStatusCancelled:
 		return "Cancelled"
+	case AppUpdateStatusAwaiting:
+		return "Awaiting"
 	}
 
 	return ""

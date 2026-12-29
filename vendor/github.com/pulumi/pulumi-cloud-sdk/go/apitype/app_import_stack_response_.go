@@ -8,4 +8,7 @@ package apitype
 type AppImportStackResponse struct {
 	// The update identifier
 	UpdateID string `json:"updateId" yaml:"updateId"`
+	// Warnings about the operation. An import returns one when the deployment contains secret values in plaintext form, which are stored
+	// without encryption.
+	Warnings []string `json:"warnings,omitempty" yaml:"warnings,omitempty"`
 }

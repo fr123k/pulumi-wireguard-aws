@@ -11,10 +11,11 @@ type CreateServiceRequest struct {
 	OwnerType ServiceMemberType `json:"ownerType" yaml:"ownerType"`
 	// the service owner name
 	OwnerName string `json:"ownerName" yaml:"ownerName"`
-	// The name of the service. Between 1 and 80 characters.
+	// The name of the service. Must not be empty. At most 80 bytes in UTF-8.
 	// Constraints: minLength 1, maxLength 80
 	Name string `json:"name" yaml:"name"`
-	// an optional description of the service
+	// An optional description of the service. At most 255 bytes in UTF-8.
+	// Constraints: maxLength 255
 	Description string `json:"description" yaml:"description"`
 	// an optional list of items to add during service creation
 	Items []*AddServiceItem `json:"items" yaml:"items"`

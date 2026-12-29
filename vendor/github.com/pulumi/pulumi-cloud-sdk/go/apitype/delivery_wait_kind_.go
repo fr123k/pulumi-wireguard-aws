@@ -19,6 +19,9 @@ const (
 	// An HTTP endpoint to report success.
 	DeliveryWaitKindHttp DeliveryWaitKind = "http"
 
+	// A tick of a cron schedule.
+	DeliveryWaitKindSchedule DeliveryWaitKind = "schedule"
+
 	// A person to continue it.
 	DeliveryWaitKindManual DeliveryWaitKind = "manual"
 
@@ -52,6 +55,7 @@ func (v DeliveryWaitKind) AllValues() []DeliveryWaitKind {
 		DeliveryWaitKindApproval,
 		DeliveryWaitKindDecision,
 		DeliveryWaitKindHttp,
+		DeliveryWaitKindSchedule,
 		DeliveryWaitKindManual,
 		DeliveryWaitKindQueue,
 		DeliveryWaitKindStage,
@@ -71,6 +75,8 @@ func (v DeliveryWaitKind) IsValid() bool {
 	case DeliveryWaitKindDecision:
 		return true
 	case DeliveryWaitKindHttp:
+		return true
+	case DeliveryWaitKindSchedule:
 		return true
 	case DeliveryWaitKindManual:
 		return true
@@ -103,6 +109,8 @@ func (v DeliveryWaitKind) openapiName() string {
 		return "Decision"
 	case DeliveryWaitKindHttp:
 		return "Http"
+	case DeliveryWaitKindSchedule:
+		return "Schedule"
 	case DeliveryWaitKindManual:
 		return "Manual"
 	case DeliveryWaitKindQueue:

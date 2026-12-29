@@ -15,5 +15,5 @@ type DeploymentRoleRequest struct {
 	// The name of the deployment role.
 	Name jsonvalue.Value[string] `json:"name,omitempty" yaml:"name,omitempty"`
 	// The default identifier to assign to this role.
-	DefaultIdentifier jsonvalue.Value[string] `json:"defaultIdentifier,omitempty" yaml:"defaultIdentifier,omitempty"`
+	DefaultIdentifier jsonvalue.Value[DefaultIdentifier] `json:"defaultIdentifier,omitempty" yaml:"defaultIdentifier,omitempty"`
 }

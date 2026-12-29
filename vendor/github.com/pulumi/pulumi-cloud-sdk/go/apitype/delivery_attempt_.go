@@ -20,6 +20,9 @@ type DeliveryAttempt struct {
 	UpdateVersion *int `json:"updateVersion,omitzero" yaml:"updateVersion,omitempty"`
 	// The kind of that update. Not set when no update is bound.
 	UpdateKind *AppUpdateKind `json:"updateKind,omitempty" yaml:"updateKind,omitempty"`
+	// The runner pool that took the job of the attempt, recorded when the pool takes the job. An attempt whose job failed before it started to
+	// run still has it. Not set until a pool takes the job, and for attempts that were made before Delivery recorded it.
+	Runner *DeliveryAttemptRunner `json:"runner,omitempty" yaml:"runner,omitempty"`
 	// Why the attempt failed.
 	FailureReason *string `json:"failureReason,omitempty" yaml:"failureReason,omitempty"`
 	// When the attempt was created.
