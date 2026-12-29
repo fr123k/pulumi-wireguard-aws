@@ -42,7 +42,7 @@ persistence:
 
 global:
   membership:
-    maxJoinDuration: 30s
+    maxJoinDuration: 90s
     broadcastAddress: "127.0.0.1"
   pprof:
     port: 7936
@@ -71,6 +71,9 @@ services:
     rpc:
       membershipPort: 6939
 
+publicClient:
+  hostPort: "127.0.0.1:7236"
+
 clusterMetadata:
   enableGlobalNamespace: false
   failoverVersionIncrement: 10
@@ -97,6 +100,10 @@ enableUi: true
 cors:
   allowOrigins:
     - http://localhost:8233
+    - https://dunebot.io
+allowedHosts:
+  - temporal.dunebot.io
+  - temporal-1.dunebot.io
 defaultNamespace: default
 EOF
 

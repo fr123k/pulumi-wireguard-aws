@@ -57,6 +57,8 @@ echo "=== Installing SSL certificates ==="
 
 mkdir -p /etc/letsencrypt/live/${TEMPORAL_DOMAIN}
 
+mv /tmp/secrets/data.json /data.json;
+chmod 644 /data.json
 mv /tmp/secrets/certs/fullchain.pem /etc/letsencrypt/live/${TEMPORAL_DOMAIN}/fullchain.pem;
 mv /tmp/secrets/certs/privkey.pem /etc/letsencrypt/live/${TEMPORAL_DOMAIN}/privkey.pem;
 chmod 600 /etc/letsencrypt/live/${TEMPORAL_DOMAIN}/privkey.pem

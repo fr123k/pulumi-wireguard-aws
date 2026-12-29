@@ -4,7 +4,7 @@
 
 # Optional: Override Hetzner defaults
 # base_image   = "ubuntu-26.04"
-# server_type  = "cpx12"
+# server_type  = "cpx02"
 # location     = "nbg1"
 
 # Optional: Override VirtualBox defaults (used with -only=virtualbox-ovf.wireguard)

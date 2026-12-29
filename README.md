@@ -399,13 +399,13 @@ make cloudinit-test CLOUDINIT_CLOUD_INIT_FILE=cloud-init/wireguard-prebaked.txt 
 ### Server A
 
 ```shell
-SECRET_OPERATOR_TOKEN="$(GCP_PROJECT_ID=gke-1-368016 secret-operator-client -serviceName dunebot | awk '/Generated Token:/ {print $NF}')" PKR_VAR_domain=temporal.dunebot.io DOMAIN=temporal.dunebot.io TEMPORAL_DOMAIN=temporal-1.dunebot.io DUNEBOT_DOMAIN=githubapp-1.dunebot.io PROJECT=temporal-test PRIVATE_KEY_FILE=./keys/temporal make create
+SECRET_OPERATOR_TOKEN="$(GCP_PROJECT_ID=gke-1-368016 secret-operator-client -serviceName dunebot | awk '/Generated Token:/ {print $NF}')" PKR_VAR_domain=temporal.dunebot.io DOMAIN=temporal.dunebot.io TEMPORAL_DOMAIN=temporal-1.dunebot.io DUNEBOT_DOMAIN=githubapp-1.dunebot.io PROJECT=temporal SUFFIX=1 PRIVATE_KEY_FILE=./keys/temporal make create
 ```
 
 ### Server B
 
 ```shell
-SECRET_OPERATOR_TOKEN="$(GCP_PROJECT_ID=gke-1-368016 secret-operator-client -serviceName dunebot | awk '/Generated Token:/ {print $NF}')" PKR_VAR_domain=temporal.dunebot.io DOMAIN=temporal.dunebot.io TEMPORAL_DOMAIN=temporal-1.dunebot.io DUNEBOT_DOMAIN=githubapp-1.dunebot.io PROJECT=temporal PRIVATE_KEY_FILE=./keys/temporal make create
+SECRET_OPERATOR_TOKEN="$(GCP_PROJECT_ID=gke-1-368016 secret-operator-client -serviceName dunebot | awk '/Generated Token:/ {print $NF}')" PKR_VAR_domain=temporal.dunebot.io DOMAIN=temporal.dunebot.io TEMPORAL_DOMAIN=temporal-1.dunebot.io DUNEBOT_DOMAIN=githubapp-1.dunebot.io PROJECT=temporal PRIVATE_KEY_FILE=./keys/temporal-1 make create
 ```
 
 ### Local Testing
