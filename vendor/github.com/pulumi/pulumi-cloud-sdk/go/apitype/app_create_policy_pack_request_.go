@@ -11,9 +11,11 @@ type AppCreatePolicyPackRequest struct {
 	// Name is a unique URL-safe identifier (at the org level) for the package.
 	// If the name has already been used by the organization, then the request will
 	// create a new version of the Policy Pack (incremented by one). This is supplied
-	// by the CLI.
+	// by the CLI. At most 255 bytes in UTF-8.
+	// Constraints: maxLength 255
 	Name string `json:"name" yaml:"name"`
-	// A pretty name for the Policy Pack that is supplied by the package.
+	// A pretty name for the Policy Pack that is supplied by the package. At most 255 bytes in UTF-8.
+	// Constraints: maxLength 255
 	DisplayName string `json:"displayName" yaml:"displayName"`
 	// VersionTag is the semantic version of the Policy Pack. One a version is published, it
 	// cannot never be republished. Older clients will not have a version tag.
@@ -21,19 +23,25 @@ type AppCreatePolicyPackRequest struct {
 	// The Policies outline the specific Policies in the package, and are derived
 	// from the package by the CLI.
 	Policies []AppPolicy `json:"policies" yaml:"policies"`
-	// A brief description of the policy pack.
+	// A brief description of the policy pack. At most 65,535 bytes in UTF-8.
+	// Constraints: maxLength 65535
 	Description string `json:"description,omitempty" yaml:"description,omitempty"`
-	// README text about the policy pack.
+	// README text about the policy pack. At most 65,535 bytes in UTF-8.
+	// Constraints: maxLength 65535
 	Readme string `json:"readme,omitempty" yaml:"readme,omitempty"`
-	// The cloud provider/platform this policy pack is associated with, e.g. AWS, Azure, etc.
+	// The cloud provider/platform this policy pack is associated with, e.g. AWS, Azure, etc. At most 100 bytes in UTF-8.
+	// Constraints: maxLength 100
 	Provider string `json:"provider,omitempty" yaml:"provider,omitempty"`
 	// Tags for this policy pack.
 	Tags []string `json:"tags,omitempty" yaml:"tags,omitempty"`
-	// A URL to the repository where the policy pack is defined.
+	// A URL to the repository where the policy pack is defined. At most 255 bytes in UTF-8.
+	// Constraints: maxLength 255
 	Repository string `json:"repository,omitempty" yaml:"repository,omitempty"`
 	// Analyzer SDK runtime that produced the pack (e.g. "nodejs", "python", "opa"). When both the existing pack and the incoming request
 	// specify a runtime, publishing a new version with a different runtime is rejected to avoid overwriting behavior. If either side is
-	// omitted (older CLIs that do not report a runtime, or packs published before this field existed), the runtime check is skipped.
+	// omitted (older CLIs that do not report a runtime, or packs published before this field existed), the runtime check is skipped. At most
+	// 64 bytes in UTF-8.
+	// Constraints: maxLength 64
 	Runtime string `json:"runtime,omitempty" yaml:"runtime,omitempty"`
 	// Metadata contains optional data about the environment performing the publish operation,
 	// e.g. the current source code control commit information.

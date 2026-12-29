@@ -7,7 +7,7 @@ package apitype
 // PendingOrganizationInvite describes an invite that has been sent out for someone to
 // join a Pulumi organization.
 type PendingOrganizationInvite struct {
-	// ID is the internal ID of the invite. Used to refer to this invite later to accept/cancel.
+	// ID is the internal ID of the invite. Used to refer to this invite later to accept/cancel. Empty when the caller cannot create invites.
 	ID string `json:"id" yaml:"id"`
 	// The email address the invite was sent to.
 	Email string `json:"email" yaml:"email"`
@@ -17,7 +17,7 @@ type PendingOrganizationInvite struct {
 	SentBy UserInfo `json:"sentBy" yaml:"sentBy"`
 	// SentAt is the timestamp when the invite was first sent.
 	SentAt int64 `json:"sentAt" yaml:"sentAt"`
-	// AcceptInviteURL is the url where a user would go to accept an invite to an organization.
+	// AcceptInviteURL is the url where a user would go to accept an invite to an organization. Empty when the caller cannot create invites.
 	AcceptInviteURL string `json:"acceptInviteUrl" yaml:"acceptInviteUrl"`
 	// AcceptError is the most recent error a user has hit while trying to accept
 	// an organization invite.  By default it is null.

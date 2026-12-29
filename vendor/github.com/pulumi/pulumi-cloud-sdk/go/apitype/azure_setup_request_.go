@@ -12,7 +12,7 @@ type AzureSetupRequest struct {
 	GraphSessionID string `json:"graphSessionId" yaml:"graphSessionId"`
 	// List of Azure environment configurations to create
 	AzureEnvironmentInfos []AzureEnvironmentInfo `json:"azureEnvironmentInfos" yaml:"azureEnvironmentInfos"`
-	// Display name of the app registration to find-or-create.
+	// Display name of the app registration to find-or-create. Setup needs a non-empty name.
 	AppDisplayName string `json:"appDisplayName,omitempty" yaml:"appDisplayName,omitempty"`
 	// Object ID of the app registration created by a prior AzureSetup call. When set, the app registration is resolved by ID instead of
 	// searched by display name, so batched setup calls cannot land on different app registrations.

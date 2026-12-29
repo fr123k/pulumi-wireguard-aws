@@ -13,241 +13,658 @@ import (
 type RbacPermission string
 
 const (
-	RbacPermissionNoPermission                   RbacPermission = ""
-	RbacPermissionStackList                      RbacPermission = "stack:list"
-	RbacPermissionProjectEncrypt                 RbacPermission = "project:encrypt"
-	RbacPermissionProjectDecrypt                 RbacPermission = "project:decrypt"
-	RbacPermissionProjectAnnotationRead          RbacPermission = "project_annotations:read"
-	RbacPermissionProjectAnnotationUpdate        RbacPermission = "project_annotations:update"
-	RbacPermissionStackRead                      RbacPermission = "stack:read"
-	RbacPermissionStackWrite                     RbacPermission = "stack:write"
-	RbacPermissionStackImport                    RbacPermission = "stack:import"
-	RbacPermissionStackExport                    RbacPermission = "stack:export"
-	RbacPermissionStackEncrypt                   RbacPermission = "stack:encrypt"
-	RbacPermissionStackDecrypt                   RbacPermission = "stack:decrypt"
-	RbacPermissionStackCreate                    RbacPermission = "stack:create"
-	RbacPermissionStackRename                    RbacPermission = "stack:rename"
-	RbacPermissionStackDelete                    RbacPermission = "stack:delete"
-	RbacPermissionStackCancelUpdate              RbacPermission = "stack:cancel_update"
-	RbacPermissionStackTransfer                  RbacPermission = "stack:transfer"
-	RbacPermissionStackListDeleted               RbacPermission = "stack:list_deleted"
-	RbacPermissionStackRestoreDeleted            RbacPermission = "stack:restore_deleted"
-	RbacPermissionStackDeploymentCreate          RbacPermission = "stack_deployment:create"
-	RbacPermissionStackDeploymentRead            RbacPermission = "stack_deployment:read"
-	RbacPermissionStackDeploymentSettingsWrite   RbacPermission = "stack_deployment_settings:write"
-	RbacPermissionStackDeploymentSettingsRead    RbacPermission = "stack_deployment_settings:read"
-	RbacPermissionStackDeploymentSettingsEncrypt RbacPermission = "stack_deployment_settings:encrypt"
-	RbacPermissionStackDeploymentCacheRead       RbacPermission = "stack_deployment_cache:read"
-	RbacPermissionStackWebhookRead               RbacPermission = "stack_webhook:read"
-	RbacPermissionStackWebhookCreate             RbacPermission = "stack_webhook:create"
-	RbacPermissionStackWebhookUpdate             RbacPermission = "stack_webhook:update"
-	RbacPermissionStackWebhookDelete             RbacPermission = "stack_webhook:delete"
-	RbacPermissionStackAccessRead                RbacPermission = "stack_access:read"
-	RbacPermissionStackAccessUpdate              RbacPermission = "stack_access:update"
-	RbacPermissionStackTagsUpdate                RbacPermission = "stack_tags:update"
-	RbacPermissionStackAnnotationRead            RbacPermission = "stack_annotations:read"
-	RbacPermissionStackAnnotationUpdate          RbacPermission = "stack_annotations:update"
-	RbacPermissionStackScheduleCreate            RbacPermission = "stack_schedule:create"
-	RbacPermissionStackScheduleUpdate            RbacPermission = "stack_schedule:update"
-	RbacPermissionStackScheduleRead              RbacPermission = "stack_schedule:read"
-	RbacPermissionStackScheduleDelete            RbacPermission = "stack_schedule:delete"
-	RbacPermissionStackSchedulePause             RbacPermission = "stack_schedule:pause"
-	RbacPermissionStackScheduleResume            RbacPermission = "stack_schedule:resume"
+	RbacPermissionNoPermission RbacPermission = ""
 
-	// Start a run of a Delivery pipeline.
+	// Deprecated and no longer checked. Every organization member can list stacks, and the list includes only the stacks they have access to,
+	// so a separate permission to list them added nothing. Roles that still grant it keep working.
+	RbacPermissionStackList RbacPermission = "stack:list"
+
+	// Encrypt project
+	RbacPermissionProjectEncrypt RbacPermission = "project:encrypt"
+
+	// Decrypt project
+	RbacPermissionProjectDecrypt RbacPermission = "project:decrypt"
+
+	// Read project annotations
+	RbacPermissionProjectAnnotationRead RbacPermission = "project_annotations:read"
+
+	// Create and update project annotations
+	RbacPermissionProjectAnnotationUpdate RbacPermission = "project_annotations:update"
+
+	// Read stack
+	RbacPermissionStackRead RbacPermission = "stack:read"
+
+	// Run updates, refreshes, and destroys on a stack, and change its configuration
+	RbacPermissionStackWrite RbacPermission = "stack:write"
+
+	// Replace a stack's state with an imported deployment
+	RbacPermissionStackImport RbacPermission = "stack:import"
+
+	// Export stack
+	RbacPermissionStackExport RbacPermission = "stack:export"
+
+	// Encrypt stack
+	RbacPermissionStackEncrypt RbacPermission = "stack:encrypt"
+
+	// Decrypt stack
+	RbacPermissionStackDecrypt RbacPermission = "stack:decrypt"
+
+	// Create stack
+	RbacPermissionStackCreate RbacPermission = "stack:create"
+
+	// Rename stack
+	RbacPermissionStackRename RbacPermission = "stack:rename"
+
+	// Delete stack
+	RbacPermissionStackDelete RbacPermission = "stack:delete"
+
+	// Cancel stack update
+	RbacPermissionStackCancelUpdate RbacPermission = "stack:cancel_update"
+
+	// Transfer stack
+	RbacPermissionStackTransfer RbacPermission = "stack:transfer"
+
+	// List deleted stacks
+	RbacPermissionStackListDeleted RbacPermission = "stack:list_deleted"
+
+	// Restore deleted stack
+	RbacPermissionStackRestoreDeleted RbacPermission = "stack:restore_deleted"
+
+	// Create deployment
+	RbacPermissionStackDeploymentCreate RbacPermission = "stack_deployment:create"
+
+	// Read deployment
+	RbacPermissionStackDeploymentRead RbacPermission = "stack_deployment:read"
+
+	// Write deployment settings
+	RbacPermissionStackDeploymentSettingsWrite RbacPermission = "stack_deployment_settings:write"
+
+	// Read deployment settings
+	RbacPermissionStackDeploymentSettingsRead RbacPermission = "stack_deployment_settings:read"
+
+	// Encrypt deployment settings
+	RbacPermissionStackDeploymentSettingsEncrypt RbacPermission = "stack_deployment_settings:encrypt"
+
+	// Deprecated and no longer checked. Access to the deployment cache now comes with `stack_deployment:create`. Roles that still grant it
+	// keep working.
+	RbacPermissionStackDeploymentCacheRead RbacPermission = "stack_deployment_cache:read"
+
+	// Read stack webhook
+	RbacPermissionStackWebhookRead RbacPermission = "stack_webhook:read"
+
+	// Create stack webhook
+	RbacPermissionStackWebhookCreate RbacPermission = "stack_webhook:create"
+
+	// Update stack webhook
+	RbacPermissionStackWebhookUpdate RbacPermission = "stack_webhook:update"
+
+	// Delete stack webhook
+	RbacPermissionStackWebhookDelete RbacPermission = "stack_webhook:delete"
+
+	// Read which teams can access a stack
+	RbacPermissionStackAccessRead RbacPermission = "stack_access:read"
+
+	// Change which teams and users can access a stack, and reassign its owner
+	RbacPermissionStackAccessUpdate RbacPermission = "stack_access:update"
+
+	// Update stack tags
+	RbacPermissionStackTagsUpdate RbacPermission = "stack_tags:update"
+
+	// Read stack annotations
+	RbacPermissionStackAnnotationRead RbacPermission = "stack_annotations:read"
+
+	// Create and update stack annotations
+	RbacPermissionStackAnnotationUpdate RbacPermission = "stack_annotations:update"
+
+	// Create stack schedule
+	RbacPermissionStackScheduleCreate RbacPermission = "stack_schedule:create"
+
+	// Update stack schedule
+	RbacPermissionStackScheduleUpdate RbacPermission = "stack_schedule:update"
+
+	// Read stack schedule
+	RbacPermissionStackScheduleRead RbacPermission = "stack_schedule:read"
+
+	// Delete stack schedule
+	RbacPermissionStackScheduleDelete RbacPermission = "stack_schedule:delete"
+
+	// Pause stack schedule
+	RbacPermissionStackSchedulePause RbacPermission = "stack_schedule:pause"
+
+	// Resume stack schedule
+	RbacPermissionStackScheduleResume RbacPermission = "stack_schedule:resume"
+
+	// Start a run of a Delivery pipeline
 	RbacPermissionPipelineDispatch RbacPermission = "pipeline:dispatch"
 
-	// Cancel a run of a Delivery pipeline.
+	// Cancel a run of a Delivery pipeline
 	RbacPermissionPipelineCancel RbacPermission = "pipeline:cancel"
 
-	// Retry a failed run of a Delivery pipeline.
+	// Retry a failed run of a Delivery pipeline
 	RbacPermissionPipelineRetry RbacPermission = "pipeline:retry"
 
-	// Deploy the current release of a Delivery pipeline stage again.
+	// Deploy the current release of a Delivery pipeline stage again
 	RbacPermissionPipelineRedeploy RbacPermission = "pipeline:redeploy"
 
-	// Roll a Delivery pipeline stage back to an earlier release.
+	// Roll a Delivery pipeline stage back to an earlier release
 	RbacPermissionPipelineRollback RbacPermission = "pipeline:rollback"
 
-	// Deploy a ready release to a Delivery pipeline stage without waiting for its gate.
+	// Deploy a ready release to a Delivery pipeline stage without waiting for its gate
 	RbacPermissionPipelineForcePromote RbacPermission = "pipeline:force_promote"
 
-	// Continue the manual condition of a Delivery gate, and approve or reject Delivery approvals that name no approvers.
+	// Continue the manual condition of a Delivery gate, and approve or reject Delivery approvals that name no approvers
 	RbacPermissionPipelineApprove RbacPermission = "pipeline:approve"
 
-	// Pause and resume a Delivery pipeline stage.
-	RbacPermissionPipelinePause             RbacPermission = "pipeline:pause"
-	RbacPermissionOrganizationReadUsage     RbacPermission = "organization:read_usage"
-	RbacPermissionOrganizationUpdate        RbacPermission = "organization:update"
-	RbacPermissionOrganizationRename        RbacPermission = "organization:rename"
-	RbacPermissionOrganizationDelete        RbacPermission = "organization:delete"
-	RbacPermissionOrganizationChangeBackend RbacPermission = "organization:change_backend"
-	RbacPermissionOrganizationBilling       RbacPermission = "organization:billing"
-	RbacPermissionOrganizationPotential     RbacPermission = "organization:potential"
+	// Pause and resume a Delivery pipeline stage
+	RbacPermissionPipelinePause RbacPermission = "pipeline:pause"
 
-	// OrganizationTransferStacks differs from Stack Transfer as it enables transferring all stacks within the organization, rather than being
-	// tied to an individual stack.
-	RbacPermissionOrganizationTransferStacks         RbacPermission = "organization:transfer_stacks"
-	RbacPermissionSAMLRead                           RbacPermission = "saml:read"
-	RbacPermissionSAMLUpdate                         RbacPermission = "saml:update"
-	RbacPermissionAuditLogsRead                      RbacPermission = "audit_logs:read"
-	RbacPermissionAuditLogsExport                    RbacPermission = "audit_logs:export"
-	RbacPermissionSCIMRead                           RbacPermission = "scim:read"
-	RbacPermissionSCIMUpdate                         RbacPermission = "scim:update"
-	RbacPermissionSCIMDelete                         RbacPermission = "scim:delete"
-	RbacPermissionTagsRead                           RbacPermission = "tags:read"
-	RbacPermissionOrgIntegrationsRead                RbacPermission = "org_integrations:read"
-	RbacPermissionOrgIntegrationsUpdate              RbacPermission = "org_integrations:update"
-	RbacPermissionIntegrationsUpdate                 RbacPermission = "integrations:update"
-	RbacPermissionIntegrationsRead                   RbacPermission = "integrations:read"
-	RbacPermissionInvitesRead                        RbacPermission = "invites:read"
-	RbacPermissionInvitesCreate                      RbacPermission = "invites:create"
-	RbacPermissionOrgRequestsRead                    RbacPermission = "org_requests:read"
-	RbacPermissionOrgRequestsUpdate                  RbacPermission = "org_requests:update"
-	RbacPermissionOrgMemberAccessRead                RbacPermission = "org_member_access:read"
-	RbacPermissionOrgMemberRead                      RbacPermission = "org_member:read"
-	RbacPermissionOrgMemberDelete                    RbacPermission = "org_member:delete"
-	RbacPermissionOrgMemberAdd                       RbacPermission = "org_member:add"
-	RbacPermissionOrgMemberUpdate                    RbacPermission = "org_member:update"
-	RbacPermissionOrgMemberSetAdmin                  RbacPermission = "org_member:set_admin"
-	RbacPermissionOrgTokenRead                       RbacPermission = "org_token:read"
-	RbacPermissionOrgTokenCreate                     RbacPermission = "org_token:create"
-	RbacPermissionOrgTokenDelete                     RbacPermission = "org_token:delete"
-	RbacPermissionServicePrincipalCreate             RbacPermission = "service_principal:create"
-	RbacPermissionAuthPoliciesRead                   RbacPermission = "auth_policies:read"
-	RbacPermissionAuthPoliciesUpdate                 RbacPermission = "auth_policies:update"
-	RbacPermissionOidcIssuersRead                    RbacPermission = "oidc_issuers:read"
-	RbacPermissionOidcIssuersUpdate                  RbacPermission = "oidc_issuers:update"
-	RbacPermissionOidcIssuersRegenerateThumbprints   RbacPermission = "oidc_issuers:regenerate_thumbprints"
-	RbacPermissionOidcIssuersCreate                  RbacPermission = "oidc_issuers:create"
-	RbacPermissionOidcIssuersDelete                  RbacPermission = "oidc_issuers:delete"
-	RbacPermissionAgentPoolRead                      RbacPermission = "agent_pool:read"
-	RbacPermissionAgentPoolCreate                    RbacPermission = "agent_pool:create"
-	RbacPermissionAgentPoolUpdate                    RbacPermission = "agent_pool:update"
-	RbacPermissionAgentPoolDelete                    RbacPermission = "agent_pool:delete"
-	RbacPermissionAgentTaskCreate                    RbacPermission = "agent_task:create"
-	RbacPermissionAgentTaskRead                      RbacPermission = "agent_task:read"
-	RbacPermissionAgentTaskContribute                RbacPermission = "agent_task:contribute"
-	RbacPermissionAgentTaskApprove                   RbacPermission = "agent_task:approve"
-	RbacPermissionAgentTaskManage                    RbacPermission = "agent_task:manage"
-	RbacPermissionAgentAutomationsRead               RbacPermission = "agent_automations:read"
-	RbacPermissionAgentAutomationsCreate             RbacPermission = "agent_automations:create"
-	RbacPermissionAgentAutomationsUpdate             RbacPermission = "agent_automations:update"
-	RbacPermissionAgentAutomationsDelete             RbacPermission = "agent_automations:delete"
-	RbacPermissionAgentDefinitionsCreate             RbacPermission = "agent_definitions:create"
-	RbacPermissionAgentDefinitionsUpdate             RbacPermission = "agent_definitions:update"
-	RbacPermissionAgentDefinitionsDelete             RbacPermission = "agent_definitions:delete"
-	RbacPermissionOrganizationWebhookRead            RbacPermission = "organization_webhook:read"
-	RbacPermissionOrganizationWebhookCreate          RbacPermission = "organization_webhook:create"
-	RbacPermissionOrganizationWebhookUpdate          RbacPermission = "organization_webhook:update"
-	RbacPermissionOrganizationWebhookDelete          RbacPermission = "organization_webhook:delete"
-	RbacPermissionResourcesIndex                     RbacPermission = "resources:index"
-	RbacPermissionResourcesSearch                    RbacPermission = "resources:search"
-	RbacPermissionResourcesDashboard                 RbacPermission = "resources:dashboard"
-	RbacPermissionTemplatesRead                      RbacPermission = "templates:read"
-	RbacPermissionTemplatesSourceRead                RbacPermission = "templates_source:read"
-	RbacPermissionTemplatesSourceUpdate              RbacPermission = "templates_source:update"
-	RbacPermissionTemplatesSourceDelete              RbacPermission = "templates_source:delete"
-	RbacPermissionTemplatesSourceCreate              RbacPermission = "templates_source:create"
-	RbacPermissionServicesCreate                     RbacPermission = "services:create"
-	RbacPermissionServicesRead                       RbacPermission = "services:read"
-	RbacPermissionServicesWrite                      RbacPermission = "services:write"
-	RbacPermissionServicesAdmin                      RbacPermission = "services:admin"
-	RbacPermissionDeploymentsRead                    RbacPermission = "deployments:read"
-	RbacPermissionDeploymentsPause                   RbacPermission = "deployments:pause"
-	RbacPermissionDeploymentsResume                  RbacPermission = "deployments:resume"
-	RbacPermissionDeploymentsReadUsage               RbacPermission = "deployments:read_usage"
-	RbacPermissionOrganizationAnnotationsRead        RbacPermission = "organization_annotations:read"
-	RbacPermissionOrganizationAnnotationsUpdate      RbacPermission = "organization_annotations:update"
-	RbacPermissionInsightsPolicyGroupsCreate         RbacPermission = "policy_groups:create"
-	RbacPermissionInsightsPolicyGroupsRead           RbacPermission = "policy_groups:read"
-	RbacPermissionInsightsPolicyGroupsUpdate         RbacPermission = "policy_groups:update"
-	RbacPermissionInsightsPolicyGroupsDelete         RbacPermission = "policy_groups:delete"
-	RbacPermissionInsightsPolicyPackCreate           RbacPermission = "policy_pack:create"
-	RbacPermissionInsightsPolicyPackRead             RbacPermission = "policy_pack:read"
-	RbacPermissionInsightsPolicyPackUpdate           RbacPermission = "policy_pack:update"
-	RbacPermissionInsightsPolicyPackDelete           RbacPermission = "policy_pack:delete"
-	RbacPermissionInsightsPolicyResultsRead          RbacPermission = "policy_results:read"
-	RbacPermissionInsightsPolicyResultsUpdate        RbacPermission = "policy_results:update"
-	RbacPermissionPolicyExceptionsRead               RbacPermission = "policy_exceptions:read"
-	RbacPermissionPolicyExceptionsCreate             RbacPermission = "policy_exceptions:create"
-	RbacPermissionPolicyExceptionsDelete             RbacPermission = "policy_exceptions:delete"
-	RbacPermissionEnvironmentCreate                  RbacPermission = "environment:create"
-	RbacPermissionEnvironmentList                    RbacPermission = "environment:list"
-	RbacPermissionEnvironmentRead                    RbacPermission = "environment:read"
-	RbacPermissionEnvironmentOpen                    RbacPermission = "environment:open"
-	RbacPermissionEnvironmentWrite                   RbacPermission = "environment:write"
-	RbacPermissionEnvironmentDelete                  RbacPermission = "environment:delete"
-	RbacPermissionEnvironmentSettingsRead            RbacPermission = "environment_settings:read"
-	RbacPermissionEnvironmentSettingsUpdate          RbacPermission = "environment_settings:update"
-	RbacPermissionEnvironmentClone                   RbacPermission = "environment:clone"
-	RbacPermissionEnvironmentRotate                  RbacPermission = "environment:rotate"
-	RbacPermissionEnvironmentRotateHistory           RbacPermission = "environment:rotate_history"
-	RbacPermissionEnvironmentListDeleted             RbacPermission = "environment:list_deleted"
-	RbacPermissionEnvironmentRestoreDeleted          RbacPermission = "environment:restore_deleted"
-	RbacPermissionEnvironmentYamlOpen                RbacPermission = "environment_yaml:open"
-	RbacPermissionEnvironmentScheduleCreate          RbacPermission = "environment_schedule:create"
-	RbacPermissionEnvironmentScheduleRead            RbacPermission = "environment_schedule:read"
-	RbacPermissionEnvironmentScheduleUpdate          RbacPermission = "environment_schedule:update"
-	RbacPermissionEnvironmentSchedulePause           RbacPermission = "environment_schedule:pause"
-	RbacPermissionEnvironmentScheduleResume          RbacPermission = "environment_schedule:resume"
-	RbacPermissionEnvironmentScheduleDelete          RbacPermission = "environment_schedule:delete"
-	RbacPermissionEnvironmentTagsList                RbacPermission = "environment_tags:list"
-	RbacPermissionEnvironmentTagRead                 RbacPermission = "environment_tag:read"
-	RbacPermissionEnvironmentTagCreate               RbacPermission = "environment_tag:create"
-	RbacPermissionEnvironmentTagUpdate               RbacPermission = "environment_tag:update"
-	RbacPermissionEnvironmentTagDelete               RbacPermission = "environment_tag:delete"
-	RbacPermissionEnvironmentVersionCreate           RbacPermission = "environment_version:create"
-	RbacPermissionEnvironmentVersionRead             RbacPermission = "environment_version:read"
-	RbacPermissionEnvironmentVersionUpdate           RbacPermission = "environment_version:update"
-	RbacPermissionEnvironmentVersionDelete           RbacPermission = "environment_version:delete"
-	RbacPermissionEnvironmentVersionRetract          RbacPermission = "environment_version:retract"
-	RbacPermissionEnvironmentVersionOpen             RbacPermission = "environment_version:open"
-	RbacPermissionEnvironmentWebhookRead             RbacPermission = "environment_webhook:read"
-	RbacPermissionEnvironmentWebhookCreate           RbacPermission = "environment_webhook:create"
-	RbacPermissionEnvironmentWebhookUpdate           RbacPermission = "environment_webhook:update"
-	RbacPermissionEnvironmentWebhookDelete           RbacPermission = "environment_webhook:delete"
-	RbacPermissionEnvironmentAccessRead              RbacPermission = "environment_access:read"
-	RbacPermissionEnvironmentAccessUpdate            RbacPermission = "environment_access:update"
-	RbacPermissionTeamList                           RbacPermission = "team:list"
-	RbacPermissionTeamRead                           RbacPermission = "team:read"
-	RbacPermissionTeamCreate                         RbacPermission = "team:create"
-	RbacPermissionTeamUpdate                         RbacPermission = "team:update"
-	RbacPermissionTeamDelete                         RbacPermission = "team:delete"
-	RbacPermissionTeamCreateToken                    RbacPermission = "team:create_token"
-	RbacPermissionTeamListTokens                     RbacPermission = "team:list_tokens"
-	RbacPermissionTeamDeleteToken                    RbacPermission = "team:delete_token"
-	RbacPermissionGithubTeamCreate                   RbacPermission = "github_team:create"
-	RbacPermissionInsightsAccountList                RbacPermission = "insights_account:list"
-	RbacPermissionInsightsAccountRead                RbacPermission = "insights_account:read"
-	RbacPermissionInsightsAccountCreate              RbacPermission = "insights_account:create"
-	RbacPermissionInsightsAccountUpdate              RbacPermission = "insights_account:update"
-	RbacPermissionInsightsAccountDelete              RbacPermission = "insights_account:delete"
+	// Read organization usage
+	RbacPermissionOrganizationReadUsage RbacPermission = "organization:read_usage"
+
+	// Update organization
+	RbacPermissionOrganizationUpdate RbacPermission = "organization:update"
+
+	// Rename organization
+	RbacPermissionOrganizationRename RbacPermission = "organization:rename"
+
+	// Delete organization
+	RbacPermissionOrganizationDelete RbacPermission = "organization:delete"
+
+	// Change the organization's identity provider, such as GitHub, GitLab, Bitbucket, or SAML
+	RbacPermissionOrganizationChangeBackend RbacPermission = "organization:change_backend"
+
+	// Manage organization billing
+	RbacPermissionOrganizationBilling RbacPermission = "organization:billing"
+
+	// Identifies users who can join the organization but aren't members yet. Roles can't grant it.
+	RbacPermissionOrganizationPotential RbacPermission = "organization:potential"
+
+	// Transfer any of the organization's stacks to another organization. `stack:transfer` grants this for individual stacks.
+	RbacPermissionOrganizationTransferStacks RbacPermission = "organization:transfer_stacks"
+
+	// Read SAML
+	RbacPermissionSAMLRead RbacPermission = "saml:read"
+
+	// Update SAML
+	RbacPermissionSAMLUpdate RbacPermission = "saml:update"
+
+	// Read audit logs
+	RbacPermissionAuditLogsRead RbacPermission = "audit_logs:read"
+
+	// Export audit logs
+	RbacPermissionAuditLogsExport RbacPermission = "audit_logs:export"
+
+	// Read SCIM
+	RbacPermissionSCIMRead RbacPermission = "scim:read"
+
+	// Update SCIM
+	RbacPermissionSCIMUpdate RbacPermission = "scim:update"
+
+	// Delete SCIM
+	RbacPermissionSCIMDelete RbacPermission = "scim:delete"
+
+	// List the tags used across the organization's projects and stacks
+	RbacPermissionTagsRead RbacPermission = "tags:read"
+
+	// Read organization-level integration settings, such as Neo model providers
+	RbacPermissionOrgIntegrationsRead RbacPermission = "org_integrations:read"
+
+	// Set up, change, and remove the organization's integrations, such as version control and Neo integrations
+	RbacPermissionOrgIntegrationsUpdate RbacPermission = "org_integrations:update"
+
+	// Install the Pulumi app on a self-hosted version control instance
+	RbacPermissionIntegrationsUpdate RbacPermission = "integrations:update"
+
+	// Read the organization's version control integrations and the repositories and branches they can access
+	RbacPermissionIntegrationsRead RbacPermission = "integrations:read"
+
+	// Read invites
+	RbacPermissionInvitesRead RbacPermission = "invites:read"
+
+	// Create invites
+	RbacPermissionInvitesCreate RbacPermission = "invites:create"
+
+	// Read organization requests
+	RbacPermissionOrgRequestsRead RbacPermission = "org_requests:read"
+
+	// Update organization requests
+	RbacPermissionOrgRequestsUpdate RbacPermission = "org_requests:update"
+
+	// Read which stacks, environments, and other entities a member can access
+	RbacPermissionOrgMemberAccessRead RbacPermission = "org_member_access:read"
+
+	// Read organization member
+	RbacPermissionOrgMemberRead RbacPermission = "org_member:read"
+
+	// Delete organization member
+	RbacPermissionOrgMemberDelete RbacPermission = "org_member:delete"
+
+	// Add organization member
+	RbacPermissionOrgMemberAdd RbacPermission = "org_member:add"
+
+	// Update organization member
+	RbacPermissionOrgMemberUpdate RbacPermission = "org_member:update"
+
+	// Set organization member admin
+	RbacPermissionOrgMemberSetAdmin RbacPermission = "org_member:set_admin"
+
+	// Read organization access token
+	RbacPermissionOrgTokenRead RbacPermission = "org_token:read"
+
+	// Create organization access token
+	RbacPermissionOrgTokenCreate RbacPermission = "org_token:create"
+
+	// Delete organization access token
+	RbacPermissionOrgTokenDelete RbacPermission = "org_token:delete"
+
+	// Create service principal
+	RbacPermissionServicePrincipalCreate RbacPermission = "service_principal:create"
+
+	// Read authentication policies
+	RbacPermissionAuthPoliciesRead RbacPermission = "auth_policies:read"
+
+	// Update authentication policies
+	RbacPermissionAuthPoliciesUpdate RbacPermission = "auth_policies:update"
+
+	// Read OIDC issuers
+	RbacPermissionOidcIssuersRead RbacPermission = "oidc_issuers:read"
+
+	// Update OIDC issuers
+	RbacPermissionOidcIssuersUpdate RbacPermission = "oidc_issuers:update"
+
+	// Regenerate OIDC issuer thumbprints
+	RbacPermissionOidcIssuersRegenerateThumbprints RbacPermission = "oidc_issuers:regenerate_thumbprints"
+
+	// Create OIDC issuer
+	RbacPermissionOidcIssuersCreate RbacPermission = "oidc_issuers:create"
+
+	// Delete OIDC issuer
+	RbacPermissionOidcIssuersDelete RbacPermission = "oidc_issuers:delete"
+
+	// Read agent pool
+	RbacPermissionAgentPoolRead RbacPermission = "agent_pool:read"
+
+	// Create agent pool
+	RbacPermissionAgentPoolCreate RbacPermission = "agent_pool:create"
+
+	// Update agent pool
+	RbacPermissionAgentPoolUpdate RbacPermission = "agent_pool:update"
+
+	// Delete agent pool
+	RbacPermissionAgentPoolDelete RbacPermission = "agent_pool:delete"
+
+	// Create Neo tasks
+	RbacPermissionAgentTaskCreate RbacPermission = "agent_task:create"
+
+	// View a Neo task
+	RbacPermissionAgentTaskRead RbacPermission = "agent_task:read"
+
+	// View and reply to a Neo task
+	RbacPermissionAgentTaskContribute RbacPermission = "agent_task:contribute"
+
+	// View a Neo task and respond to its approval requests
+	RbacPermissionAgentTaskApprove RbacPermission = "agent_task:approve"
+
+	// View, reply to, approve, and rename a Neo task
+	RbacPermissionAgentTaskManage RbacPermission = "agent_task:manage"
+
+	// Read org-owned Neo automations
+	RbacPermissionAgentAutomationsRead RbacPermission = "agent_automations:read"
+
+	// Create org-owned Neo automations
+	RbacPermissionAgentAutomationsCreate RbacPermission = "agent_automations:create"
+
+	// Update org-owned Neo automations
+	RbacPermissionAgentAutomationsUpdate RbacPermission = "agent_automations:update"
+
+	// Delete org-owned Neo automations
+	RbacPermissionAgentAutomationsDelete RbacPermission = "agent_automations:delete"
+
+	// Create custom agents
+	RbacPermissionAgentDefinitionsCreate RbacPermission = "agent_definitions:create"
+
+	// Update custom agents
+	RbacPermissionAgentDefinitionsUpdate RbacPermission = "agent_definitions:update"
+
+	// Delete custom agents
+	RbacPermissionAgentDefinitionsDelete RbacPermission = "agent_definitions:delete"
+
+	// Read organization webhook
+	RbacPermissionOrganizationWebhookRead RbacPermission = "organization_webhook:read"
+
+	// Create organization webhook
+	RbacPermissionOrganizationWebhookCreate RbacPermission = "organization_webhook:create"
+
+	// Update organization webhook
+	RbacPermissionOrganizationWebhookUpdate RbacPermission = "organization_webhook:update"
+
+	// Delete organization webhook
+	RbacPermissionOrganizationWebhookDelete RbacPermission = "organization_webhook:delete"
+
+	// Index resources
+	RbacPermissionResourcesIndex RbacPermission = "resources:index"
+
+	// Search resources
+	RbacPermissionResourcesSearch RbacPermission = "resources:search"
+
+	// View resources dashboard
+	RbacPermissionResourcesDashboard RbacPermission = "resources:dashboard"
+
+	// Read templates
+	RbacPermissionTemplatesRead RbacPermission = "templates:read"
+
+	// Read template sources
+	RbacPermissionTemplatesSourceRead RbacPermission = "templates_source:read"
+
+	// Update template sources
+	RbacPermissionTemplatesSourceUpdate RbacPermission = "templates_source:update"
+
+	// Delete template sources
+	RbacPermissionTemplatesSourceDelete RbacPermission = "templates_source:delete"
+
+	// Create template sources
+	RbacPermissionTemplatesSourceCreate RbacPermission = "templates_source:create"
+
+	// Create services
+	RbacPermissionServicesCreate RbacPermission = "services:create"
+
+	// Read services
+	RbacPermissionServicesRead RbacPermission = "services:read"
+
+	// Add items to and remove items from services
+	RbacPermissionServicesWrite RbacPermission = "services:write"
+
+	// Update and delete services
+	RbacPermissionServicesAdmin RbacPermission = "services:admin"
+
+	// Read deployments
+	RbacPermissionDeploymentsRead RbacPermission = "deployments:read"
+
+	// Pause deployments
+	RbacPermissionDeploymentsPause RbacPermission = "deployments:pause"
+
+	// Resume deployments
+	RbacPermissionDeploymentsResume RbacPermission = "deployments:resume"
+
+	// Read deployment usage
+	RbacPermissionDeploymentsReadUsage RbacPermission = "deployments:read_usage"
+
+	// Read organization annotations
+	RbacPermissionOrganizationAnnotationsRead RbacPermission = "organization_annotations:read"
+
+	// Create and update organization annotations
+	RbacPermissionOrganizationAnnotationsUpdate RbacPermission = "organization_annotations:update"
+
+	// Create policy groups
+	RbacPermissionInsightsPolicyGroupsCreate RbacPermission = "policy_groups:create"
+
+	// Read policy groups
+	RbacPermissionInsightsPolicyGroupsRead RbacPermission = "policy_groups:read"
+
+	// Update policy groups
+	RbacPermissionInsightsPolicyGroupsUpdate RbacPermission = "policy_groups:update"
+
+	// Delete policy groups
+	RbacPermissionInsightsPolicyGroupsDelete RbacPermission = "policy_groups:delete"
+
+	// Create policy packs
+	RbacPermissionInsightsPolicyPackCreate RbacPermission = "policy_pack:create"
+
+	// Read policy packs
+	RbacPermissionInsightsPolicyPackRead RbacPermission = "policy_pack:read"
+
+	// Update policy packs
+	RbacPermissionInsightsPolicyPackUpdate RbacPermission = "policy_pack:update"
+
+	// Delete policy packs
+	RbacPermissionInsightsPolicyPackDelete RbacPermission = "policy_pack:delete"
+
+	// Read policy results
+	RbacPermissionInsightsPolicyResultsRead RbacPermission = "policy_results:read"
+
+	// Update policy results
+	RbacPermissionInsightsPolicyResultsUpdate RbacPermission = "policy_results:update"
+
+	// Read policy exceptions
+	RbacPermissionPolicyExceptionsRead RbacPermission = "policy_exceptions:read"
+
+	// Create or request policy exceptions
+	RbacPermissionPolicyExceptionsCreate RbacPermission = "policy_exceptions:create"
+
+	// Remove policy exceptions
+	RbacPermissionPolicyExceptionsDelete RbacPermission = "policy_exceptions:delete"
+
+	// Create environment
+	RbacPermissionEnvironmentCreate RbacPermission = "environment:create"
+
+	// Deprecated and no longer checked. Every organization member can list environments, and the list includes only the environments they have
+	// access to, so a separate permission to list them added nothing. Roles that still grant it keep working.
+	RbacPermissionEnvironmentList RbacPermission = "environment:list"
+
+	// Read environment
+	RbacPermissionEnvironmentRead RbacPermission = "environment:read"
+
+	// Open an environment, resolving its values and secrets
+	RbacPermissionEnvironmentOpen RbacPermission = "environment:open"
+
+	// Write environment
+	RbacPermissionEnvironmentWrite RbacPermission = "environment:write"
+
+	// Delete environment
+	RbacPermissionEnvironmentDelete RbacPermission = "environment:delete"
+
+	// Read environment settings
+	RbacPermissionEnvironmentSettingsRead RbacPermission = "environment_settings:read"
+
+	// Update environment settings
+	RbacPermissionEnvironmentSettingsUpdate RbacPermission = "environment_settings:update"
+
+	// Clone environment
+	RbacPermissionEnvironmentClone RbacPermission = "environment:clone"
+
+	// Rotate secrets in an environment
+	RbacPermissionEnvironmentRotate RbacPermission = "environment:rotate"
+
+	// List an environment's secret rotation history
+	RbacPermissionEnvironmentRotateHistory RbacPermission = "environment:rotate_history"
+
+	// List deleted environments
+	RbacPermissionEnvironmentListDeleted RbacPermission = "environment:list_deleted"
+
+	// Restore deleted environment
+	RbacPermissionEnvironmentRestoreDeleted RbacPermission = "environment:restore_deleted"
+
+	// Deprecated and no longer checked. It used to gate checking and opening environment YAML that isn't saved as an environment (the
+	// `yaml/check` and `yaml/open` endpoints), which every organization member can now do. Imported environments still need open access. Roles
+	// that still grant it keep working.
+	RbacPermissionEnvironmentYamlOpen RbacPermission = "environment_yaml:open"
+
+	// Create environment schedule
+	RbacPermissionEnvironmentScheduleCreate RbacPermission = "environment_schedule:create"
+
+	// Read environment schedule
+	RbacPermissionEnvironmentScheduleRead RbacPermission = "environment_schedule:read"
+
+	// Update environment schedule
+	RbacPermissionEnvironmentScheduleUpdate RbacPermission = "environment_schedule:update"
+
+	// Pause environment schedule
+	RbacPermissionEnvironmentSchedulePause RbacPermission = "environment_schedule:pause"
+
+	// Resume environment schedule
+	RbacPermissionEnvironmentScheduleResume RbacPermission = "environment_schedule:resume"
+
+	// Delete environment schedule
+	RbacPermissionEnvironmentScheduleDelete RbacPermission = "environment_schedule:delete"
+
+	// List tags across all environments
+	RbacPermissionEnvironmentTagsList RbacPermission = "environment_tags:list"
+
+	// Read an environment's tags
+	RbacPermissionEnvironmentTagRead RbacPermission = "environment_tag:read"
+
+	// Add a tag to an environment
+	RbacPermissionEnvironmentTagCreate RbacPermission = "environment_tag:create"
+
+	// Change the value of an environment tag
+	RbacPermissionEnvironmentTagUpdate RbacPermission = "environment_tag:update"
+
+	// Remove a tag from an environment
+	RbacPermissionEnvironmentTagDelete RbacPermission = "environment_tag:delete"
+
+	// Create version tag
+	RbacPermissionEnvironmentVersionCreate RbacPermission = "environment_version:create"
+
+	// Read version tag
+	RbacPermissionEnvironmentVersionRead RbacPermission = "environment_version:read"
+
+	// Update version tag
+	RbacPermissionEnvironmentVersionUpdate RbacPermission = "environment_version:update"
+
+	// Delete version tag
+	RbacPermissionEnvironmentVersionDelete RbacPermission = "environment_version:delete"
+
+	// Retract a specific version of an environment
+	RbacPermissionEnvironmentVersionRetract RbacPermission = "environment_version:retract"
+
+	// Open a version tag, resolving its values and secrets
+	RbacPermissionEnvironmentVersionOpen RbacPermission = "environment_version:open"
+
+	// Read environment webhook
+	RbacPermissionEnvironmentWebhookRead RbacPermission = "environment_webhook:read"
+
+	// Create environment webhook
+	RbacPermissionEnvironmentWebhookCreate RbacPermission = "environment_webhook:create"
+
+	// Update environment webhook
+	RbacPermissionEnvironmentWebhookUpdate RbacPermission = "environment_webhook:update"
+
+	// Delete environment webhook
+	RbacPermissionEnvironmentWebhookDelete RbacPermission = "environment_webhook:delete"
+
+	// Read environment access
+	RbacPermissionEnvironmentAccessRead RbacPermission = "environment_access:read"
+
+	// Update environment access
+	RbacPermissionEnvironmentAccessUpdate RbacPermission = "environment_access:update"
+
+	// List teams
+	RbacPermissionTeamList RbacPermission = "team:list"
+
+	// Read team
+	RbacPermissionTeamRead RbacPermission = "team:read"
+
+	// Create team
+	RbacPermissionTeamCreate RbacPermission = "team:create"
+
+	// Update team
+	RbacPermissionTeamUpdate RbacPermission = "team:update"
+
+	// Delete team
+	RbacPermissionTeamDelete RbacPermission = "team:delete"
+
+	// Create team access token
+	RbacPermissionTeamCreateToken RbacPermission = "team:create_token"
+
+	// List team access tokens
+	RbacPermissionTeamListTokens RbacPermission = "team:list_tokens"
+
+	// Delete team access token
+	RbacPermissionTeamDeleteToken RbacPermission = "team:delete_token"
+
+	// Create GitHub team
+	RbacPermissionGithubTeamCreate RbacPermission = "github_team:create"
+
+	// Deprecated and no longer checked. Every organization member can list Discovery accounts, and the list includes only the accounts they
+	// have access to, so a separate permission to list them added nothing. Roles that still grant it keep working.
+	RbacPermissionInsightsAccountList RbacPermission = "insights_account:list"
+
+	// Read Discovery account
+	RbacPermissionInsightsAccountRead RbacPermission = "insights_account:read"
+
+	// Create Discovery account
+	RbacPermissionInsightsAccountCreate RbacPermission = "insights_account:create"
+
+	// Update Discovery account
+	RbacPermissionInsightsAccountUpdate RbacPermission = "insights_account:update"
+
+	// Delete Discovery account
+	RbacPermissionInsightsAccountDelete RbacPermission = "insights_account:delete"
+
+	// Update the policy results of a Discovery account's resources
 	RbacPermissionInsightsAccountUpdatePolicyResults RbacPermission = "insights_account:update_policy_results"
-	RbacPermissionInsightsAccountAccessRead          RbacPermission = "insights_account_access:read"
-	RbacPermissionInsightsAccountAccessUpdate        RbacPermission = "insights_account_access:update"
-	RbacPermissionInsightsAccountScan                RbacPermission = "insights_account:scan"
-	RbacPermissionInsightsAccountScanRead            RbacPermission = "insights_account_scan:read"
-	RbacPermissionInsightsAccountScanUpdate          RbacPermission = "insights_account_scan:update"
-	RbacPermissionInsightsAccountScanCancel          RbacPermission = "insights_account_scan:cancel"
-	RbacPermissionInsightsAccountScanPause           RbacPermission = "insights_account_scan:pause"
-	RbacPermissionInsightsAccountScanResume          RbacPermission = "insights_account_scan:resume"
-	RbacPermissionInsightsPolicyQueueRead            RbacPermission = "insights_policy_queue:read"
-	RbacPermissionInsightsPolicyEvaluatorRead        RbacPermission = "insights_policy_evaluator:read"
-	RbacPermissionInsightsPolicyEvaluatorDelete      RbacPermission = "insights_policy_evaluator:delete"
-	RbacPermissionInsightsPolicyEvaluatorEnsure      RbacPermission = "insights_policy_evaluator:ensure"
-	RbacPermissionInsightsPolicyEvaluatorUpdate      RbacPermission = "insights_policy_evaluator:update"
-	RbacPermissionAIConversationsListAll             RbacPermission = "ai_conversations:list_all"
-	RbacPermissionAIConversationsRead                RbacPermission = "ai_conversations:read"
-	RbacPermissionAIConversationsCreate              RbacPermission = "ai_conversations:create"
-	RbacPermissionAIConversationsUpdate              RbacPermission = "ai_conversations:update"
-	RbacPermissionRoleCreate                         RbacPermission = "role:create"
-	RbacPermissionRoleRead                           RbacPermission = "role:read"
-	RbacPermissionRoleUpdate                         RbacPermission = "role:update"
-	RbacPermissionRoleDelete                         RbacPermission = "role:delete"
-	RbacPermissionChangeGateCreate                   RbacPermission = "change_gate:create"
-	RbacPermissionChangeGateUpdate                   RbacPermission = "change_gate:update"
-	RbacPermissionChangeGateDelete                   RbacPermission = "change_gate:delete"
+
+	// Read Discovery account access
+	RbacPermissionInsightsAccountAccessRead RbacPermission = "insights_account_access:read"
+
+	// Update Discovery account access
+	RbacPermissionInsightsAccountAccessUpdate RbacPermission = "insights_account_access:update"
+
+	// Scan Discovery account
+	RbacPermissionInsightsAccountScan RbacPermission = "insights_account:scan"
+
+	// Read Discovery account scan
+	RbacPermissionInsightsAccountScanRead RbacPermission = "insights_account_scan:read"
+
+	// Update Discovery account scan
+	RbacPermissionInsightsAccountScanUpdate RbacPermission = "insights_account_scan:update"
+
+	// Cancel Discovery account scan
+	RbacPermissionInsightsAccountScanCancel RbacPermission = "insights_account_scan:cancel"
+
+	// Pause Discovery account scan
+	RbacPermissionInsightsAccountScanPause RbacPermission = "insights_account_scan:pause"
+
+	// Resume Discovery account scan
+	RbacPermissionInsightsAccountScanResume RbacPermission = "insights_account_scan:resume"
+
+	// Read and take items from the organization's Discovery policy evaluation queue
+	RbacPermissionInsightsPolicyQueueRead RbacPermission = "insights_policy_queue:read"
+
+	// Read the organization's Discovery policy evaluator
+	RbacPermissionInsightsPolicyEvaluatorRead RbacPermission = "insights_policy_evaluator:read"
+
+	// Delete a Discovery policy evaluator
+	RbacPermissionInsightsPolicyEvaluatorDelete RbacPermission = "insights_policy_evaluator:delete"
+
+	// Register a Discovery policy evaluator for the organization
+	RbacPermissionInsightsPolicyEvaluatorEnsure RbacPermission = "insights_policy_evaluator:ensure"
+
+	// Report heartbeats and policy evaluation results from a Discovery policy evaluator
+	RbacPermissionInsightsPolicyEvaluatorUpdate RbacPermission = "insights_policy_evaluator:update"
+
+	// List every member's Pulumi Copilot conversations. Legacy: `agent_task:create` replaces it for Neo.
+	RbacPermissionAIConversationsListAll RbacPermission = "ai_conversations:list_all"
+
+	// Read your Pulumi Copilot conversations. Legacy: `agent_task:create` replaces it for Neo.
+	RbacPermissionAIConversationsRead RbacPermission = "ai_conversations:read"
+
+	// Start Pulumi Copilot conversations. Legacy: `agent_task:create` replaces it for Neo.
+	RbacPermissionAIConversationsCreate RbacPermission = "ai_conversations:create"
+
+	// Continue Pulumi Copilot conversations. Legacy: `agent_task:create` replaces it for Neo.
+	RbacPermissionAIConversationsUpdate RbacPermission = "ai_conversations:update"
+
+	// Create role
+	RbacPermissionRoleCreate RbacPermission = "role:create"
+
+	// Read role
+	RbacPermissionRoleRead RbacPermission = "role:read"
+
+	// Update role
+	RbacPermissionRoleUpdate RbacPermission = "role:update"
+
+	// Delete role
+	RbacPermissionRoleDelete RbacPermission = "role:delete"
+
+	// Create approval rules
+	RbacPermissionChangeGateCreate RbacPermission = "change_gate:create"
+
+	// Update approval rules
+	RbacPermissionChangeGateUpdate RbacPermission = "change_gate:update"
+
+	// Delete approval rules
+	RbacPermissionChangeGateDelete RbacPermission = "change_gate:delete"
 )
 
 func (v RbacPermission) AllValues() []RbacPermission {

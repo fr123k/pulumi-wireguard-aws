@@ -6,9 +6,11 @@ package apitype
 
 // A property that the service will show in it's metadata.
 type ServiceProperty struct {
-	// the name of the property
+	// the name of the property. At most 80 bytes in UTF-8.
+	// Constraints: maxLength 80
 	Name string `json:"key" yaml:"key"`
-	// the value of the property
+	// the value of the property. At most 2,048 bytes in UTF-8.
+	// Constraints: maxLength 2048
 	Value string `json:"value" yaml:"value"`
 	// the type of the property
 	Type ServicePropertyType `json:"type" yaml:"type"`

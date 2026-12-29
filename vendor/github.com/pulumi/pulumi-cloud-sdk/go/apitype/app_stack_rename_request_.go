@@ -8,11 +8,12 @@ package apitype
 // If either NewName or NewProject is the empty string, the current project/name will
 // be preserved. (But at least one should be set.)
 type AppStackRenameRequest struct {
-	// The new stack name. Up to 100 characters of letters, numbers, hyphens, underscores, and periods. An empty string keeps the current name.
+	// The new stack name, made of letters, numbers, hyphens, underscores, and periods. An empty string keeps the current name. At most 100
+	// bytes in UTF-8.
 	// Constraints: maxLength 100, pattern ^[a-zA-Z0-9-_.]*$
 	NewName string `json:"newName" yaml:"newName"`
-	// The new project name. Up to 100 characters of letters, numbers, hyphens, underscores, and periods. An empty string keeps the current
-	// project.
+	// The new project name, made of letters, numbers, hyphens, underscores, and periods. An empty string keeps the current project. At most
+	// 100 bytes in UTF-8.
 	// Constraints: maxLength 100, pattern ^[a-zA-Z0-9-_.]*$
 	NewProject string `json:"newProject" yaml:"newProject"`
 }

@@ -23,8 +23,8 @@ type PermissionDescriptorRecord struct {
 	ID string `json:"id" yaml:"id"`
 	// The ID of the organization this role belongs to.
 	OrgID string `json:"orgId" yaml:"orgId"`
-	// The identifier for default roles. Empty for custom roles.
-	DefaultIdentifier string `json:"defaultIdentifier,omitempty" yaml:"defaultIdentifier,omitempty"`
+	// The identifier for default roles. Absent for custom roles.
+	DefaultIdentifier *DefaultIdentifier `json:"defaultIdentifier,omitempty" yaml:"defaultIdentifier,omitempty"`
 	// The version of this role.
 	Version int32 `json:"version" yaml:"version"`
 	// Whether this role is the organization default.
@@ -45,7 +45,7 @@ func (m *PermissionDescriptorRecord) UnmarshalJSON(bytes []byte) error {
 		FieldModified            time.Time                     `json:"modified"`
 		FieldID                  string                        `json:"id"`
 		FieldOrgID               string                        `json:"orgId"`
-		FieldDefaultIdentifier   string                        `json:"defaultIdentifier,omitempty"`
+		FieldDefaultIdentifier   *DefaultIdentifier            `json:"defaultIdentifier,omitempty"`
 		FieldVersion             int32                         `json:"version"`
 		FieldIsOrgDefault        bool                          `json:"isOrgDefault"`
 		FieldIsCompatibilityRole bool                          `json:"isCompatibilityRole,omitzero"`
@@ -87,7 +87,7 @@ func (m *PermissionDescriptorRecord) UnmarshalYAML(value *yaml.Node) error {
 		FieldModified            time.Time                     `yaml:"modified,omitempty"`
 		FieldID                  string                        `yaml:"id,omitempty"`
 		FieldOrgID               string                        `yaml:"orgId,omitempty"`
-		FieldDefaultIdentifier   string                        `yaml:"defaultIdentifier,omitempty"`
+		FieldDefaultIdentifier   *DefaultIdentifier            `yaml:"defaultIdentifier,omitempty"`
 		FieldVersion             int32                         `yaml:"version,omitempty"`
 		FieldIsOrgDefault        bool                          `yaml:"isOrgDefault,omitempty"`
 		FieldIsCompatibilityRole bool                          `yaml:"isCompatibilityRole,omitempty"`

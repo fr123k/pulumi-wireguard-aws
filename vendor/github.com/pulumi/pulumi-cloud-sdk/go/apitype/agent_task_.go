@@ -67,6 +67,10 @@ type AgentTask struct {
 	AgentDefinitionID *string `json:"agentDefinitionId,omitempty" yaml:"agentDefinitionId,omitempty"`
 	// The number of pending inputs waiting behind this task. Present for tasks that can receive asynchronous inputs.
 	PendingInputCount int32 `json:"pendingInputCount,omitzero" yaml:"pendingInputCount,omitempty"`
+	// Set while the task is waiting on a person rather than on the agent, saying what for. Null when nothing is asked of anybody. Today the
+	// one kind is an unanswered approval request; clients wanting "does this task need me" should test for the object, not for a kind.
+	// Distinct from pendingInputCount, which counts inputs waiting to reach the runtime.
+	WaitingOn *AgentTaskWaitingOn `json:"waitingOn,omitempty" yaml:"waitingOn,omitempty"`
 	// The origin that triggered this task. Valid values: 'console', 'cli', 'slack', 'schedule', 'api', 'github', 'code-review'.
 	Source AgentTaskSource `json:"source,omitempty" yaml:"source,omitempty"`
 	// The version control system this task operates against. Set for tasks that target a specific VCS platform (e.g. code reviews). Null for
@@ -109,6 +113,7 @@ func (m *AgentTask) UnmarshalJSON(bytes []byte) error {
 		FieldSourceAutomationID                *string                  `json:"sourceAutomationID,omitempty"`
 		FieldAgentDefinitionID                 *string                  `json:"agentDefinitionId,omitempty"`
 		FieldPendingInputCount                 int32                    `json:"pendingInputCount,omitzero"`
+		FieldWaitingOn                         *AgentTaskWaitingOn      `json:"waitingOn,omitempty"`
 		FieldSource                            AgentTaskSource          `json:"source,omitempty"`
 		FieldVcsProvider                       *VCSProvider             `json:"vcsProvider,omitempty"`
 		FieldModelProvider                     *string                  `json:"modelProvider,omitempty"`
@@ -159,6 +164,7 @@ func (m *AgentTask) UnmarshalJSON(bytes []byte) error {
 	m.SourceAutomationID = v.FieldSourceAutomationID
 	m.AgentDefinitionID = v.FieldAgentDefinitionID
 	m.PendingInputCount = v.FieldPendingInputCount
+	m.WaitingOn = v.FieldWaitingOn
 	m.Source = v.FieldSource
 	m.VcsProvider = v.FieldVcsProvider
 	m.ModelProvider = v.FieldModelProvider
@@ -195,6 +201,7 @@ func (m *AgentTask) UnmarshalYAML(value *yaml.Node) error {
 		FieldSourceAutomationID                *string                  `yaml:"sourceAutomationID,omitempty"`
 		FieldAgentDefinitionID                 *string                  `yaml:"agentDefinitionId,omitempty"`
 		FieldPendingInputCount                 int32                    `yaml:"pendingInputCount,omitempty"`
+		FieldWaitingOn                         *AgentTaskWaitingOn      `yaml:"waitingOn,omitempty"`
 		FieldSource                            AgentTaskSource          `yaml:"source,omitempty"`
 		FieldVcsProvider                       *VCSProvider             `yaml:"vcsProvider,omitempty"`
 		FieldModelProvider                     *string                  `yaml:"modelProvider,omitempty"`
@@ -245,6 +252,7 @@ func (m *AgentTask) UnmarshalYAML(value *yaml.Node) error {
 	m.SourceAutomationID = v.FieldSourceAutomationID
 	m.AgentDefinitionID = v.FieldAgentDefinitionID
 	m.PendingInputCount = v.FieldPendingInputCount
+	m.WaitingOn = v.FieldWaitingOn
 	m.Source = v.FieldSource
 	m.VcsProvider = v.FieldVcsProvider
 	m.ModelProvider = v.FieldModelProvider

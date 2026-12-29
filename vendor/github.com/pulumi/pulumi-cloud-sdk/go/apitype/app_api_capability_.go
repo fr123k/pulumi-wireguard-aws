@@ -51,6 +51,9 @@ const (
 
 	// Indicates that the service can send email, such as organization invitations.
 	AppAPICapabilityEmailDelivery AppAPICapability = "email-delivery"
+
+	// Indicates that completing an update accepts the `awaiting` status.
+	AppAPICapabilityUpdateStatusAwaiting AppAPICapability = "update-status-awaiting"
 )
 
 func (v AppAPICapability) AllValues() []AppAPICapability {
@@ -68,6 +71,7 @@ func (v AppAPICapability) AllValues() []AppAPICapability {
 		AppAPICapabilityStackOutputs,
 		AppAPICapabilityCoherenceWindows,
 		AppAPICapabilityEmailDelivery,
+		AppAPICapabilityUpdateStatusAwaiting,
 	}
 }
 
@@ -98,6 +102,8 @@ func (v AppAPICapability) IsValid() bool {
 	case AppAPICapabilityCoherenceWindows:
 		return true
 	case AppAPICapabilityEmailDelivery:
+		return true
+	case AppAPICapabilityUpdateStatusAwaiting:
 		return true
 	}
 
@@ -132,6 +138,8 @@ func (v AppAPICapability) openapiName() string {
 		return "CoherenceWindows"
 	case AppAPICapabilityEmailDelivery:
 		return "EmailDelivery"
+	case AppAPICapabilityUpdateStatusAwaiting:
+		return "UpdateStatusAwaiting"
 	}
 
 	return ""

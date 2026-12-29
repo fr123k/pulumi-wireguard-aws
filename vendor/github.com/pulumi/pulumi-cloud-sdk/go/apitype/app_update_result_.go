@@ -23,6 +23,9 @@ const (
 
 	// The update has failed.
 	AppUpdateResultFailed AppUpdateResult = "failed"
+
+	// The update ended with only awaiting resources.
+	AppUpdateResultAwaiting AppUpdateResult = "awaiting"
 )
 
 func (v AppUpdateResult) AllValues() []AppUpdateResult {
@@ -31,6 +34,7 @@ func (v AppUpdateResult) AllValues() []AppUpdateResult {
 		AppUpdateResultInProgress,
 		AppUpdateResultSucceeded,
 		AppUpdateResultFailed,
+		AppUpdateResultAwaiting,
 	}
 }
 
@@ -43,6 +47,8 @@ func (v AppUpdateResult) IsValid() bool {
 	case AppUpdateResultSucceeded:
 		return true
 	case AppUpdateResultFailed:
+		return true
+	case AppUpdateResultAwaiting:
 		return true
 	}
 
@@ -59,6 +65,8 @@ func (v AppUpdateResult) openapiName() string {
 		return "Succeeded"
 	case AppUpdateResultFailed:
 		return "Failed"
+	case AppUpdateResultAwaiting:
+		return "Awaiting"
 	}
 
 	return ""

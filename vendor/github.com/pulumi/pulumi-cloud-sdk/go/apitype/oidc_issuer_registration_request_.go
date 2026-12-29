@@ -16,7 +16,8 @@ type OidcIssuerRegistrationRequest struct {
 	URL string `json:"url" yaml:"url"`
 	// SHA-1 certificate thumbprints used to verify the OIDC issuer's TLS certificate.
 	Thumbprints []string `json:"thumbprints,omitempty" yaml:"thumbprints,omitempty"`
-	// The maximum token expiration time in seconds.
+	// The maximum token expiration time in seconds. Between 1 and 90000 (25 hours).
+	// Constraints: minimum 1, maximum 90000
 	MaxExpiration *int64 `json:"maxExpiration,omitzero" yaml:"maxExpiration,omitempty"`
 	// The JSON Web Key Set for the OIDC issuer.
 	JWKs *ext1.JSONWebKeySet `json:"jwks,omitempty" yaml:"jwks,omitempty"`

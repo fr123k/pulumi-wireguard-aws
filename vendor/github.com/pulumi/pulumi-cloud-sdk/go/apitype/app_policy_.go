@@ -6,18 +6,22 @@ package apitype
 
 // Policy defines the metadata for an individual Policy within a Policy Pack.
 type AppPolicy struct {
-	// Unique URL-safe name for the policy.  This is unique to a specific version of a Policy Pack.
+	// Unique URL-safe name for the policy.  This is unique to a specific version of a Policy Pack. At most 300 bytes in UTF-8.
+	// Constraints: maxLength 300
 	Name string `json:"name" yaml:"name"`
-	// Identifies the same check across a publisher's Policy Packs.
-	// Constraints: minLength 1, maxLength 128, pattern ^[a-zA-Z0-9-_.]*$
+	// Identifies the same check across a publisher's Policy Packs. An empty value is treated as no identifier. At most 128 bytes in UTF-8.
+	// Constraints: maxLength 128, pattern ^[a-zA-Z0-9-_.]*$
 	ID string `json:"id,omitempty" yaml:"id,omitempty"`
-	// The display name
+	// The display name. At most 255 bytes in UTF-8.
+	// Constraints: maxLength 255
 	DisplayName string `json:"displayName" yaml:"displayName"`
-	// Description is used to provide more context about the purpose of the policy.
+	// Description is used to provide more context about the purpose of the policy. At most 65,535 bytes in UTF-8.
+	// Constraints: maxLength 65535
 	Description string `json:"description" yaml:"description"`
 	// The enforcement level
 	EnforcementLevel AppEnforcementLevel `json:"enforcementLevel" yaml:"enforcementLevel"`
-	// Message is the message that will be displayed to end users when they violate this policy.
+	// Message is the message that will be displayed to end users when they violate this policy. At most 65,535 bytes in UTF-8.
+	// Constraints: maxLength 65535
 	Message string `json:"message" yaml:"message"`
 	// The JSON schema for the Policy's configuration.
 	ConfigSchema *AppPolicyConfigSchema `json:"configSchema,omitempty" yaml:"configSchema,omitempty"`
@@ -27,8 +31,10 @@ type AppPolicy struct {
 	Framework *AppPolicyComplianceFramework `json:"framework,omitempty" yaml:"framework,omitempty"`
 	// Tags associated with the policy.
 	Tags []string `json:"tags,omitempty" yaml:"tags,omitempty"`
-	// A description of the steps to take to remediate a policy violation.
+	// A description of the steps to take to remediate a policy violation. At most 65,535 bytes in UTF-8.
+	// Constraints: maxLength 65535
 	RemediationSteps string `json:"remediationSteps,omitempty" yaml:"remediationSteps,omitempty"`
-	// A URL to more information about the policy.
+	// A URL to more information about the policy. At most 255 bytes in UTF-8.
+	// Constraints: maxLength 255
 	URL string `json:"url,omitempty" yaml:"url,omitempty"`
 }

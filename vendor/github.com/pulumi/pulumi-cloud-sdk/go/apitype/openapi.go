@@ -16,6 +16,7 @@ func OpenAPIName(object interface{ openapiName() string }) string {
 type teamNameSlice []string
 
 func (teams *teamNameSlice) MarshalCSV() (string, error) {
+	//nolint:usehelpers // Copied into the published Go SDK, which cannot import pkg/util.
 	if teams == nil || len(*teams) == 0 {
 		return "", nil
 	}

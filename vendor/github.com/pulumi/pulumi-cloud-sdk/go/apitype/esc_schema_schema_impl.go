@@ -52,8 +52,9 @@ func (s *EscSchemaSchema) MarshalJSON() ([]byte, error) {
 	case s.Always:
 		return []byte("true"), nil
 	default:
+		// Marshal a copy because Compile can replace Properties while this runs.
 		type rawSchema EscSchemaSchema
-		return json.Marshal((*rawSchema)(s))
+		return json.Marshal((*rawSchema)(s.copyCompiled()))
 	}
 }
 
@@ -130,12 +131,29 @@ func (s *EscSchemaSchema) GetMinItems() *uint              { return s.minItems }
 func (s *EscSchemaSchema) GetMaxProperties() *uint         { return s.maxProperties }
 func (s *EscSchemaSchema) GetMinProperties() *uint         { return s.minProperties }
 
+// Compile must return nil before the getters are used. It is safe for concurrent use, including on
+// schemas that share children.
+//
+// A $ref keeps the target found by the first root that compiles it, so schemas that contain a $ref
+// must not be shared between roots with different $defs.
+//
+// Schema graphs can be cyclic, so no goroutine ever holds the locks of two schemas at once.
 func (s *EscSchemaSchema) Compile() error {
-	if s == nil || s.compiled {
+	if s == nil || s.complete.Load() {
 		return nil
 	}
 
-	return s.compile(s)
+	visited := make(map[*EscSchemaSchema]struct{})
+	if err := s.compile(s, visited); err != nil {
+		return err
+	}
+	for v := range visited {
+		v.applyRotateOnly()
+	}
+	for v := range visited {
+		v.complete.Store(true)
+	}
+	return nil
 }
 
 // setRotateOnly transitively sets the rotateOnly flag on the input schema, making a
@@ -155,9 +173,9 @@ func setRotateOnlyMemo(s *EscSchemaSchema, memo map[*EscSchemaSchema]*EscSchemaS
 		return result
 	}
 
-	result := new(EscSchemaSchema)
-	*result = *s
+	result := s.copyCompiled()
 	result.rotateOnly = true
+	result.complete.Store(true)
 	memo[s] = result
 
 	rotateSlice := func(v []*EscSchemaSchema) []*EscSchemaSchema {
@@ -182,69 +200,179 @@ func setRotateOnlyMemo(s *EscSchemaSchema, memo map[*EscSchemaSchema]*EscSchemaS
 		return res
 	}
 
-	result.ref = setRotateOnlyMemo(s.ref, memo)
-	result.AnyOf = rotateSlice(s.AnyOf)
-	result.OneOf = rotateSlice(s.OneOf)
-	result.PrefixItems = rotateSlice(s.PrefixItems)
-	result.Items = setRotateOnlyMemo(s.Items, memo)
-	result.AdditionalProperties = setRotateOnlyMemo(s.AdditionalProperties, memo)
-	result.Properties = rotateMap(s.Properties)
-	result.RotateOnly = slices.Collect(maps.Keys(s.Properties))
+	result.RotateOnly = slices.Collect(maps.Keys(result.Properties))
+	result.ref = setRotateOnlyMemo(result.ref, memo)
+	result.AnyOf = rotateSlice(result.AnyOf)
+	result.OneOf = rotateSlice(result.OneOf)
+	result.PrefixItems = rotateSlice(result.PrefixItems)
+	result.Items = setRotateOnlyMemo(result.Items, memo)
+	result.AdditionalProperties = setRotateOnlyMemo(result.AdditionalProperties, memo)
+	result.Properties = rotateMap(result.Properties)
 
 	return result
 }
 
-func (s *EscSchemaSchema) compile(root *EscSchemaSchema) error {
-	if s == nil || s.compiled {
+func (s *EscSchemaSchema) copyCompiled() *EscSchemaSchema {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	return &EscSchemaSchema{
+		Always:               s.Always,
+		Never:                s.Never,
+		Defs:                 s.Defs,
+		Ref:                  s.Ref,
+		AnyOf:                s.AnyOf,
+		OneOf:                s.OneOf,
+		PrefixItems:          s.PrefixItems,
+		Items:                s.Items,
+		AdditionalProperties: s.AdditionalProperties,
+		Properties:           s.Properties,
+		Type:                 s.Type,
+		Const:                s.Const,
+		Enum:                 s.Enum,
+		MultipleOf:           s.MultipleOf,
+		Maximum:              s.Maximum,
+		ExclusiveMaximum:     s.ExclusiveMaximum,
+		Minimum:              s.Minimum,
+		ExclusiveMinimum:     s.ExclusiveMinimum,
+		MaxLength:            s.MaxLength,
+		MinLength:            s.MinLength,
+		Pattern:              s.Pattern,
+		MaxItems:             s.MaxItems,
+		MinItems:             s.MinItems,
+		UniqueItems:          s.UniqueItems,
+		MaxProperties:        s.MaxProperties,
+		MinProperties:        s.MinProperties,
+		Required:             s.Required,
+		DependentRequired:    s.DependentRequired,
+		Title:                s.Title,
+		Description:          s.Description,
+		Default:              s.Default,
+		Deprecated:           s.Deprecated,
+		Examples:             s.Examples,
+		Secret:               s.Secret,
+		RotateOnly:           s.RotateOnly,
+		ref:                  s.ref,
+		multipleOf:           s.multipleOf,
+		maximum:              s.maximum,
+		exclusiveMaximum:     s.exclusiveMaximum,
+		minimum:              s.minimum,
+		exclusiveMinimum:     s.exclusiveMinimum,
+		maxLength:            s.maxLength,
+		minLength:            s.minLength,
+		pattern:              s.pattern,
+		maxItems:             s.maxItems,
+		minItems:             s.minItems,
+		maxProperties:        s.maxProperties,
+		minProperties:        s.minProperties,
+		compiled:             s.compiled,
+	}
+}
+
+// applyRotateOnly pushes the rotateOnly flag down onto the properties named by RotateOnly, so it is
+// available to the evaluator while evaluating object properties. Every schema reachable from s must
+// already be compiled.
+func (s *EscSchemaSchema) applyRotateOnly() {
+	s.mu.Lock()
+	properties := s.Properties
+	s.mu.Unlock()
+
+	pending := s.pendingRotateOnly(properties)
+	if len(pending) == 0 {
+		return
+	}
+
+	// Other goroutines may be iterating the current map, so replace it instead of updating it.
+	updated := maps.Clone(properties)
+	for _, name := range pending {
+		updated[name] = setRotateOnly(properties[name])
+	}
+
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if len(s.pendingRotateOnly(s.Properties)) > 0 {
+		s.Properties = updated
+	}
+}
+
+func (s *EscSchemaSchema) pendingRotateOnly(properties map[string]*EscSchemaSchema) []string {
+	var names []string
+	for _, name := range s.RotateOnly {
+		if p := properties[name]; p != nil && !p.rotateOnly {
+			names = append(names, name)
+		}
+	}
+	return names
+}
+
+// compile compiles every schema reachable from s and records it in visited. Complete schemas are
+// skipped, because nothing they reach has work left.
+func (s *EscSchemaSchema) compile(root *EscSchemaSchema, visited map[*EscSchemaSchema]struct{}) error {
+	if s == nil || s.complete.Load() {
 		return nil
 	}
-	s.compiled = true
+	if _, ok := visited[s]; ok {
+		return nil
+	}
+	visited[s] = struct{}{}
 
+	ref, properties, err := s.compileNode(root)
+	if err != nil {
+		return err
+	}
+
+	if err := ref.compile(root, visited); err != nil {
+		return err
+	}
+	for _, s := range s.AnyOf {
+		if err := s.compile(root, visited); err != nil {
+			return err
+		}
+	}
+	for _, s := range s.OneOf {
+		if err := s.compile(root, visited); err != nil {
+			return err
+		}
+	}
+	for _, s := range s.PrefixItems {
+		if err := s.compile(root, visited); err != nil {
+			return err
+		}
+	}
+	if err := s.Items.compile(root, visited); err != nil {
+		return err
+	}
+	if err := s.AdditionalProperties.compile(root, visited); err != nil {
+		return err
+	}
+	for _, v := range properties {
+		if err := v.compile(root, visited); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func (s *EscSchemaSchema) compileNode(root *EscSchemaSchema) (ref *EscSchemaSchema, properties map[string]*EscSchemaSchema, err error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	if !s.compiled {
+		if err := s.parseFields(root); err != nil {
+			return nil, nil, err
+		}
+		s.compiled = true
+	}
+	return s.ref, s.Properties, nil
+}
+
+func (s *EscSchemaSchema) parseFields(root *EscSchemaSchema) error {
 	var err error
 	if s.Ref != "" {
 		if s.ref, err = parseRef(root, s.Ref); err != nil {
 			return err
 		}
-		if err = s.ref.compile(root); err != nil {
-			return err
-		}
 	}
-
-	for _, s := range s.AnyOf {
-		if err := s.compile(root); err != nil {
-			return err
-		}
-	}
-	for _, s := range s.OneOf {
-		if err := s.compile(root); err != nil {
-			return err
-		}
-	}
-
-	for _, s := range s.PrefixItems {
-		if err := s.compile(root); err != nil {
-			return err
-		}
-	}
-	if err := s.Items.compile(root); err != nil {
-		return err
-	}
-	if err := s.AdditionalProperties.compile(root); err != nil {
-		return err
-	}
-	for _, v := range s.Properties {
-		if err := v.compile(root); err != nil {
-			return err
-		}
-	}
-	for _, name := range s.RotateOnly {
-		// need to push the rotateOnly flag down onto the actual properties, so it is available to the evaluator while
-		// evaluating object properties
-		if p, ok := s.Properties[name]; ok {
-			s.Properties[name] = setRotateOnly(p)
-		}
-	}
-
 	if s.multipleOf, err = parseNumber(s.MultipleOf); err != nil {
 		return err
 	}

@@ -13,5 +13,5 @@ type PermissionSet struct {
 	// The resource type this permission set applies to.
 	ResourceType string `json:"resourceType" yaml:"resourceType"`
 	// For built-in permission sets, the stable identifier (e.g. environment-write). Absent for custom sets.
-	DefaultIdentifier *string `json:"defaultIdentifier,omitempty" yaml:"defaultIdentifier,omitempty"`
+	DefaultIdentifier *DefaultIdentifier `json:"defaultIdentifier,omitempty" yaml:"defaultIdentifier,omitempty"`
 }
