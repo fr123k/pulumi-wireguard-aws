@@ -16,7 +16,8 @@ type OidcIssuerUpdateRequest struct {
 	Name jsonvalue.Value[string] `json:"name,omitempty" yaml:"name,omitempty"`
 	// Updated SHA-1 certificate thumbprints used to verify the OIDC issuer's TLS certificate.
 	Thumbprints jsonvalue.Value[[]string] `json:"thumbprints,omitempty" yaml:"thumbprints,omitempty"`
-	// The updated maximum token expiration time in seconds.
+	// The updated maximum token expiration time in seconds. Between 1 and 90000 (25 hours).
+	// Constraints: minimum 1, maximum 90000
 	MaxExpiration jsonvalue.Value[int64] `json:"maxExpiration,omitzero" yaml:"maxExpiration,omitempty"`
 	// The updated JSON Web Key Set for the OIDC issuer.
 	JWKs jsonvalue.Value[*ext1.JSONWebKeySet] `json:"jwks,omitempty" yaml:"jwks,omitempty"`

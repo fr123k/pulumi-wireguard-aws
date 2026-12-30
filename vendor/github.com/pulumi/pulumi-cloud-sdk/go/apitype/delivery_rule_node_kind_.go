@@ -25,6 +25,9 @@ const (
 	// The node polls an HTTP endpoint.
 	DeliveryRuleNodeKindHttp DeliveryRuleNodeKind = "http"
 
+	// The node waits for a cron schedule to tick.
+	DeliveryRuleNodeKindSchedule DeliveryRuleNodeKind = "schedule"
+
 	// The node needs a person to continue it.
 	DeliveryRuleNodeKindManual DeliveryRuleNodeKind = "manual"
 )
@@ -36,6 +39,7 @@ func (v DeliveryRuleNodeKind) AllValues() []DeliveryRuleNodeKind {
 		DeliveryRuleNodeKindApproval,
 		DeliveryRuleNodeKindDecision,
 		DeliveryRuleNodeKindHttp,
+		DeliveryRuleNodeKindSchedule,
 		DeliveryRuleNodeKindManual,
 	}
 }
@@ -51,6 +55,8 @@ func (v DeliveryRuleNodeKind) IsValid() bool {
 	case DeliveryRuleNodeKindDecision:
 		return true
 	case DeliveryRuleNodeKindHttp:
+		return true
+	case DeliveryRuleNodeKindSchedule:
 		return true
 	case DeliveryRuleNodeKindManual:
 		return true
@@ -71,6 +77,8 @@ func (v DeliveryRuleNodeKind) openapiName() string {
 		return "Decision"
 	case DeliveryRuleNodeKindHttp:
 		return "Http"
+	case DeliveryRuleNodeKindSchedule:
+		return "Schedule"
 	case DeliveryRuleNodeKindManual:
 		return "Manual"
 	}

@@ -10,7 +10,7 @@ type CredentialFieldResponse struct {
 	Key string `json:"key" yaml:"key"`
 	// Human-readable label for the input field.
 	Label string `json:"label" yaml:"label"`
-	// Input type: 'text', 'secret', or 'textarea'.
+	// Input type: 'text', 'secret', 'textarea', or 'select'.
 	Type string `json:"type" yaml:"type"`
 	// Whether this field is required.
 	Required bool `json:"required" yaml:"required"`
@@ -18,4 +18,6 @@ type CredentialFieldResponse struct {
 	Placeholder string `json:"placeholder,omitempty" yaml:"placeholder,omitempty"`
 	// Guidance text shown below the input to help the user.
 	HelpText string `json:"helpText,omitempty" yaml:"helpText,omitempty"`
+	// The choices of a 'select' field. Empty for other field types.
+	Options []CredentialFieldOption `json:"options,omitempty" yaml:"options,omitempty"`
 }

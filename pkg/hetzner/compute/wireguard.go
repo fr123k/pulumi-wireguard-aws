@@ -15,7 +15,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-const size = "cpx12"
+const size = "cpx02"
 
 type Infrastructure struct {
 	Server    *hcloud.Server

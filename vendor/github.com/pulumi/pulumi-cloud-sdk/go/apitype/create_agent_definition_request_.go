@@ -20,7 +20,8 @@ type CreateAgentDefinitionRequest struct {
 	RoleID *string `json:"roleId,omitempty" yaml:"roleId,omitempty"`
 	// Deprecated. Custom Agent authority is controlled by roleId and this field is ignored.
 	PermissionMode NeoPermissionMode `json:"permissionMode,omitempty" yaml:"permissionMode,omitempty"`
-	// Instructions that shape how the agent behaves in the team's environment.
+	// Instructions that shape how the agent behaves in the team's environment. At most 65,535 bytes in UTF-8.
+	// Constraints: maxLength 65535
 	CustomInstructions string `json:"customInstructions,omitempty" yaml:"customInstructions,omitempty"`
 	// The integrations to enable for the agent's tasks, by id. Omitted or null inherits all organization integrations; an empty list enables
 	// none.

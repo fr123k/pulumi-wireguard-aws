@@ -11,5 +11,5 @@ type DeploymentRole struct {
 	// The name of the deployment role.
 	Name string `json:"name,omitempty" yaml:"name,omitempty"`
 	// The default identifier associated with this role.
-	DefaultIdentifier *string `json:"defaultIdentifier,omitempty" yaml:"defaultIdentifier,omitempty"`
+	DefaultIdentifier *DefaultIdentifier `json:"defaultIdentifier,omitempty" yaml:"defaultIdentifier,omitempty"`
 }

@@ -20,6 +20,12 @@ type AuditLogEvent struct {
 	TokenID *string `json:"tokenID,omitempty" yaml:"tokenID,omitempty"`
 	// Name of the access token used to authenticate, if applicable.
 	TokenName *string `json:"tokenName,omitempty" yaml:"tokenName,omitempty"`
+	// Type of the credential used to authenticate, if available.
+	TokenType *string `json:"tokenType,omitempty" yaml:"tokenType,omitempty"`
+	// Opaque identifier for correlating this audit event with service request logs, if available.
+	RequestID *string `json:"requestID,omitempty" yaml:"requestID,omitempty"`
+	// Bounded and normalized HTTP user agent supplied by the client, if available.
+	UserAgent *string `json:"userAgent,omitempty" yaml:"userAgent,omitempty"`
 	// Whether the action that triggered this event required the organization ADMIN role.
 	RequireOrgAdmin *bool `json:"reqOrgAdmin,omitzero" yaml:"reqOrgAdmin,omitempty"`
 	// Whether the action required stack admin privileges.

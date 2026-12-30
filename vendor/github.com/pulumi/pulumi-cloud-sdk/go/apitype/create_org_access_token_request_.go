@@ -8,7 +8,7 @@ package apitype
 type CreateOrgAccessTokenRequest struct {
 	BaseCreateAccessTokenRequest
 
-	// The display name of the token. Must be between 1 and 40 characters.
+	// The display name of the token. Must not be empty. At most 40 bytes in UTF-8.
 	// Constraints: minLength 1, maxLength 40
 	Name string `json:"name" yaml:"name"`
 	// Whether the entity has admin privileges

@@ -6,11 +6,12 @@ package apitype
 
 // Request for updating a services metadata.
 type UpdateServiceMetadataRequest struct {
-	// The new name of the service. Between 1 and 80 characters.
+	// The new name of the service. Must not be empty. At most 80 bytes in UTF-8.
 	// Constraints: minLength 1, maxLength 80
 	Name *string `json:"name,omitempty" yaml:"name,omitempty"`
-	// an optional description of the service
+	// An optional description of the service. At most 255 bytes in UTF-8.
+	// Constraints: maxLength 255
 	Description *string `json:"description,omitempty" yaml:"description,omitempty"`
-	// an optional list of properties to set on the service
-	Properties []*ServiceProperty `json:"properties,omitempty" yaml:"properties,omitempty"`
+	// The properties of the service, replacing the existing ones. Omit it to keep them, or send an empty list to remove them.
+	Properties []*ServiceProperty `json:"properties,omitzero" yaml:"properties,omitempty"`
 }

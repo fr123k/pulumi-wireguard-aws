@@ -61,7 +61,7 @@ type OrganizationFeatures struct {
 	DependencyCachingEnabled bool `json:"dependencyCachingEnabled" yaml:"dependencyCachingEnabled"`
 	// Whether restoring deleted environments is enabled.
 	EnvironmentsRestoreEnabled bool `json:"environmentsRestoreEnabled" yaml:"environmentsRestoreEnabled"`
-	// Whether the Pangea accounts scan page is enabled.
+	// Deprecated. True unless the organization is a single-user organization.
 	PangeaAccountsScanPageEnabled bool `json:"pangeaAccountsScanPageEnabled" yaml:"pangeaAccountsScanPageEnabled"`
 	// Whether custom RBAC roles are enabled.
 	CustomRolesEnabled bool `json:"customRolesEnabled" yaml:"customRolesEnabled"`
@@ -89,7 +89,7 @@ type OrganizationFeatures struct {
 	EscOnboardingAzureOAuthClientEnabled bool `json:"escOnboardingAzureOAuthClientEnabled" yaml:"escOnboardingAzureOAuthClientEnabled"`
 	// Whether the GCP OAuth client for ESC onboarding is enabled.
 	EscOnboardingGcpOAuthClientEnabled bool `json:"escOnboardingGcpOAuthClientEnabled" yaml:"escOnboardingGcpOAuthClientEnabled"`
-	// Whether policy management v2 is enabled.
+	// Deprecated. Always true.
 	PolicyManagementV2Enabled bool `json:"policyManagementV2Enabled" yaml:"policyManagementV2Enabled"`
 	// Whether policy issue management is enabled.
 	PolicyIssueManagementEnabled bool `json:"policyIssueManagementEnabled" yaml:"policyIssueManagementEnabled"`

@@ -156,8 +156,8 @@ func (sshClientConfig SSHClientConfig) SSHCommand(command string) (*string, erro
 	result, err := sshClientConfig.runSession(command, func(s *ssh.Session) error {
 		// Request PTY for interactive commands
 		modes := ssh.TerminalModes{
-			ssh.ECHO:  0,    // disable echoing
-			ssh.IGNCR: 1,    // Ignore CR on input.
+			ssh.ECHO:  0, // disable echoing
+			ssh.IGNCR: 1, // Ignore CR on input.
 		}
 		return s.RequestPty("xterm", 80, 40, modes)
 	})
@@ -260,6 +260,8 @@ func exportPublicKeyAsPemStr(privateKey crypto.PrivateKey) string {
 	case *rsa.PrivateKey:
 		cryptoPublicKey = &k.PublicKey
 	case *ed25519.PrivateKey:
+		cryptoPublicKey = k.Public()
+	case *ssh.CompositePrivateKey:
 		cryptoPublicKey = k.Public()
 	default:
 		checkError(fmt.Errorf("unsupported private key type: %T", privateKey))

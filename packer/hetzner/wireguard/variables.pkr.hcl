@@ -20,7 +20,7 @@ variable "target_goarch" {
 
 variable "server_type" {
   type        = string
-  default     = "cpx12"
+  default     = "cpx02"
   description = "Hetzner server type for building the image"
 }
 

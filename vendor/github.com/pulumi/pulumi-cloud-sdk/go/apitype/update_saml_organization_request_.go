@@ -7,6 +7,7 @@ package apitype
 // UpdateSAMLOrganizationRequest is the request type for an org admin to update a SAML-backed organization.
 // Non-null fields will replace the corresponding fields of the organization.
 type UpdateSAMLOrganizationRequest struct {
-	// The new IDP SSO descriptor XML for the SAML configuration.
+	// The new IDP SSO descriptor XML for the SAML configuration. At most 1,048,576 bytes in UTF-8.
+	// Constraints: maxLength 1048576
 	NewIDPSSODescriptor *string `json:"newIdpSsoDescriptor,omitempty" yaml:"newIdpSsoDescriptor,omitempty"`
 }
